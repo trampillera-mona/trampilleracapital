@@ -755,7 +755,7 @@ body { color: var(--parchment-light); }
 .jarviser-status{color:#57432d;font:9px "IBM Plex Mono",monospace;letter-spacing:.06em}
 .atlas-news-ticker{position:absolute;z-index:9;left:104px;right:58px;bottom:14px;height:36px;display:flex;align-items:center;gap:12px;overflow:hidden;padding:0 12px;border:1px solid rgba(199,162,101,.55);border-radius:4px;background:rgba(19,14,11,.9);box-shadow:0 5px 18px rgba(0,0,0,.6);backdrop-filter:blur(8px)}
 .ticker-label{flex:0 0 auto;color:var(--gold-bright);font:700 9px "IBM Plex Mono",monospace;letter-spacing:.08em}.ticker-label i{margin-left:5px;color:#7ee49a;font-style:normal}
-.ticker-window{min-width:0;overflow:hidden;white-space:nowrap}.ticker-track{display:inline-flex;align-items:center;gap:18px;min-width:max-content;color:#ead8b7;font:11px "Source Serif 4",Georgia,serif}
+@keyframes atlasTickerScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}.ticker-window{min-width:0;overflow:hidden;white-space:nowrap}.ticker-track{display:inline-flex;align-items:center;gap:18px;min-width:max-content;color:#ead8b7;font:11px "Source Serif 4",Georgia,serif;animation:atlasTickerScroll 48s linear infinite}.ticker-window:hover .ticker-track{animation-play-state:paused}
 .ticker-track a{color:inherit;text-decoration:none}.ticker-track a:hover{color:var(--gold-bright);text-decoration:underline}.ticker-item-state{color:#d5a85f;font:9px "IBM Plex Mono",monospace}.ticker-empty{color:#b9a07a}
 :fullscreen, :fullscreen body {
   width: 100vw;
@@ -838,7 +838,7 @@ body { color: var(--parchment-light); }
       <form class="jarviser-form" id="jarviserForm"><textarea id="jarviserMessage" rows="2" maxlength="1600" placeholder="Ask JARVISER…" required></textarea><button type="submit" id="jarviserSendBtn">SEND ↗</button></form>
       <div class="jarviser-status" id="jarviserStatus">GATEWAY READY · PUBLIC ACCESS</div>
     </section>
-    <div class="atlas-news-ticker" aria-label="TRAMPILLERA MEDIA news ticker"><span class="ticker-label">TRAMPILLERA MEDIA <i>LIVE</i></span><div class="ticker-window"><div class="ticker-track" id="atlasNewsTicker"><span>Connecting to FeedBridge…</span></div></div></div>
+    <div class="atlas-news-ticker" aria-label="TRAMPILLERA MEDIA news ticker"><span class="ticker-label">TRAMPILLERA MEDIA <i>FEED</i></span><div class="ticker-window"><div class="ticker-track" id="atlasNewsTicker"><span>Connecting to FeedBridge…</span></div></div></div>
     <canvas id="threeCanvas"></canvas>
 
     <!-- Selected Node & Live Process Telemetry HUD -->
@@ -1718,10 +1718,11 @@ body { color: var(--parchment-light); }
   function renderNewsTicker(items){
     newsTicker.replaceChildren();
     if(!items.length){const empty=document.createElement('span');empty.className='ticker-empty';empty.textContent='No feed items returned. Waiting for the next publication.';newsTicker.append(empty);return;}
-    items.slice(0,18).forEach((item,index)=>{
+    const rows=items.slice(0,18);
+    for(let pass=0;pass<2;pass++) rows.forEach((item,index)=>{
       const link=document.createElement('a');link.href=item.link;link.target='_blank';link.rel='noopener noreferrer';link.textContent=item.title||'Untitled dispatch';
       const state=document.createElement('span');state.className='ticker-item-state';state.textContent='UNVERIFIED';newsTicker.append(link,state);
-      if(index<Math.min(items.length,18)-1)newsTicker.append(document.createTextNode(' · '));
+      if(index<rows.length-1||pass===0)newsTicker.append(document.createTextNode(' · '));
     });
   }
   async function refreshNewsFeed(){
