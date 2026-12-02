@@ -742,7 +742,21 @@ body { color: var(--parchment-light); }
   z-index: 11;
   max-height: calc(100% - 84px);
 }
-#fullscreenBtn { font-size: 19px; line-height: 1; }
+.atlas-fullscreen-launcher,.atlas-jarviser-launcher{position:absolute;z-index:15;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid rgba(232,201,142,.8);border-radius:5px;background:linear-gradient(180deg,rgba(232,201,142,.97),rgba(188,145,80,.97));color:#1b120b;box-shadow:0 7px 22px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.65);font:700 10px "IBM Plex Mono",monospace;letter-spacing:.11em;cursor:pointer}
+.atlas-fullscreen-launcher{right:14px;top:14px}.atlas-fullscreen-launcher:hover,.atlas-jarviser-launcher:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.atlas-jarviser-launcher{left:14px;top:14px;background:rgba(25,17,12,.94);color:var(--gold-bright)}
+.jarviser-panel{position:absolute;top:62px;left:14px;z-index:16;width:min(380px,calc(100% - 28px));max-height:calc(100% - 130px);display:flex;flex-direction:column;gap:9px;padding:12px;border:1px solid #9c825e;border-radius:6px;color:var(--ink-dark);background:linear-gradient(160deg,#e7d7bb,#c4aa80);box-shadow:0 16px 36px rgba(0,0,0,.78)}
+.jarviser-panel[hidden]{display:none}.jarviser-panel-head{display:flex;align-items:center;justify-content:space-between;font:700 11px "Cinzel",Georgia,serif}
+.jarviser-panel-head button{border:0;background:transparent;font-size:21px;cursor:pointer;color:var(--ink-dark)}
+.jarviser-transcript{min-height:100px;max-height:260px;overflow:auto;display:flex;flex-direction:column;gap:7px;padding:8px;border:1px solid rgba(94,71,44,.32);border-radius:4px;background:rgba(255,250,238,.42);font:12px/1.5 "Source Serif 4",Georgia,serif}
+.jarviser-transcript p{margin:0;white-space:pre-wrap}.jarviser-transcript .jarviser-user{align-self:flex-end;padding:6px 8px;background:rgba(124,20,29,.13);border-radius:4px}.jarviser-transcript .jarviser-reply{align-self:flex-start;padding:6px 8px;background:rgba(255,255,255,.4);border-radius:4px}
+.jarviser-form{display:flex;gap:6px}.jarviser-form textarea{flex:1;min-width:0;resize:vertical;border:1px solid rgba(94,71,44,.5);border-radius:4px;padding:8px;background:#fffaf0;color:#1d150f;font:12px/1.4 "IBM Plex Mono",monospace}
+.jarviser-form button{border:1px solid #6b1118;border-radius:4px;padding:0 12px;background:linear-gradient(180deg,#8e1822,#5e0d14);color:#f9edd6;font:700 10px "IBM Plex Mono",monospace;cursor:pointer}
+.jarviser-status{color:#57432d;font:9px "IBM Plex Mono",monospace;letter-spacing:.06em}
+.atlas-news-ticker{position:absolute;z-index:9;left:104px;right:58px;bottom:14px;height:36px;display:flex;align-items:center;gap:12px;overflow:hidden;padding:0 12px;border:1px solid rgba(199,162,101,.55);border-radius:4px;background:rgba(19,14,11,.9);box-shadow:0 5px 18px rgba(0,0,0,.6);backdrop-filter:blur(8px)}
+.ticker-label{flex:0 0 auto;color:var(--gold-bright);font:700 9px "IBM Plex Mono",monospace;letter-spacing:.08em}.ticker-label i{margin-left:5px;color:#7ee49a;font-style:normal}
+.ticker-window{min-width:0;overflow:hidden;white-space:nowrap}.ticker-track{display:inline-flex;align-items:center;gap:18px;min-width:max-content;color:#ead8b7;font:11px "Source Serif 4",Georgia,serif}
+.ticker-track a{color:inherit;text-decoration:none}.ticker-track a:hover{color:var(--gold-bright);text-decoration:underline}.ticker-item-state{color:#d5a85f;font:9px "IBM Plex Mono",monospace}.ticker-empty{color:#b9a07a}
 :fullscreen, :fullscreen body {
   width: 100vw;
   height: 100vh;
@@ -760,12 +774,14 @@ body { color: var(--parchment-light); }
   .connectors-drawer { top: 58px; right: 8px; }
 }
 @media (max-width: 720px) {
-  .atlas-topbar { width: calc(100% - 12px); max-width: none; top: 6px; }
-  .atlas-nav-right { gap: 5px; }
-  .world-mode-btn { padding: 4px 6px; font-size: 9px; }
-  .layer-tab-btn { padding: 4px 6px; font-size: 11px; }
-  .telemetry-hud { top: 112px; left: 8px; width: min(300px, calc(100% - 16px)); }
-  .connectors-drawer { top: 112px; right: 8px; width: min(340px, calc(100% - 16px)); }
+  .atlas-topbar{width:calc(100% - 12px);max-width:none;top:6px}.atlas-nav-right{gap:5px}
+  .world-mode-btn{padding:4px 6px;font-size:9px}.layer-tab-btn{padding:4px 6px;font-size:11px}
+  .atlas-fullscreen-launcher{top:64px;right:8px;min-height:36px;padding:0 10px}.atlas-jarviser-launcher{top:64px;left:8px;min-height:36px;padding:0 10px}
+  .jarviser-panel{top:108px;left:8px;width:calc(100% - 16px)}
+  .atlas-news-ticker{left:76px;right:50px;bottom:12px;height:32px;padding:0 7px;gap:7px}
+  .ticker-label{font-size:8px}.ticker-track{font-size:10px}
+  .telemetry-hud{top:112px;left:8px;width:min(300px,calc(100% - 16px))}
+  .connectors-drawer{top:112px;right:8px;width:min(340px,calc(100% - 16px))}
 }
 </style>
 </head>
@@ -809,12 +825,20 @@ body { color: var(--parchment-light); }
       </button>
 
       <button type="button" class="atlas-arrow-btn" id="cycleProcessBtn" title="Cycle Active Process / Focus Next Node" aria-label="Next Process">→</button>
-      <button type="button" class="atlas-arrow-btn" id="fullscreenBtn" title="Open full screen" aria-label="Open full screen">⛶</button>
     </div>
   </header>
 
   <!-- Interactive 3D Canvas & Overlays -->
   <main class="atlas-stage" id="atlasStage">
+    <button type="button" class="atlas-fullscreen-launcher" id="fullscreenBtn" title="Expand the map to full screen">⛶ <span>FULL SCREEN</span></button>
+    <button type="button" class="atlas-jarviser-launcher" id="jarviserToggleBtn" aria-expanded="false" aria-controls="jarviserPanel">✦ <span>JARVISER</span></button>
+    <section class="jarviser-panel" id="jarviserPanel" aria-label="JARVISER assistant" hidden>
+      <div class="jarviser-panel-head"><strong>JARVISER · CAPITAL DESK</strong><button type="button" id="jarviserCloseBtn" aria-label="Close JARVISER">×</button></div>
+      <div class="jarviser-transcript" id="jarviserTranscript" aria-live="polite"><p>Public assistant gateway. Ask about the atlas, markets, resources or TRAMPILLERA.</p></div>
+      <form class="jarviser-form" id="jarviserForm"><textarea id="jarviserMessage" rows="2" maxlength="1600" placeholder="Ask JARVISER…" required></textarea><button type="submit" id="jarviserSendBtn">SEND ↗</button></form>
+      <div class="jarviser-status" id="jarviserStatus">GATEWAY READY · PUBLIC ACCESS</div>
+    </section>
+    <div class="atlas-news-ticker" aria-label="TRAMPILLERA MEDIA news ticker"><span class="ticker-label">TRAMPILLERA MEDIA <i>LIVE</i></span><div class="ticker-window"><div class="ticker-track" id="atlasNewsTicker"><span>Connecting to FeedBridge…</span></div></div></div>
     <canvas id="threeCanvas"></canvas>
 
     <!-- Selected Node & Live Process Telemetry HUD -->
@@ -869,16 +893,16 @@ body { color: var(--parchment-light); }
       <!-- 1. News Feed Adapter Stub -->
       <div class="stub-card">
         <div class="stub-card-header">
-          <span class="stub-name">NEWS FEED ADAPTER (STUB)</span>
-          <span class="stub-state connected" id="newsStubState">STREAMING</span>
+          <span class="stub-name">TRAMPILLERA MEDIA FEEDBRIDGE</span>
+          <span class="stub-state paused" id="newsStubState">CONNECTING</span>
         </div>
         <div class="stub-endpoint-row">
-          <input type="text" class="stub-input" id="newsEndpointInput" value="wss://feeds.trampillera.local/v1/atlas-news" aria-label="News Feed Endpoint URL">
+          <input type="text" class="stub-input" id="newsEndpointInput" value="https://trampillera-media-feedbridge.onrender.com/api/articles?category=all" aria-label="TRAMPILLERA MEDIA FeedBridge API endpoint">
           <button type="button" class="stub-btn" id="newsSaveBtn">Apply</button>
         </div>
         <div class="stub-btn-row">
           <button type="button" class="stub-btn" id="newsToggleBtn">Pause Poll</button>
-          <button type="button" class="stub-btn crimson" id="newsPushEventBtn">Push Market / News Event</button>
+          <button type="button" class="stub-btn crimson" id="newsPushEventBtn">Refresh Feed</button>
         </div>
         <div class="stub-log" id="newsLog" aria-live="polite"></div>
       </div>
@@ -886,7 +910,7 @@ body { color: var(--parchment-light); }
       <!-- 2. Orchestrator Bridge Adapter Stub -->
       <div class="stub-card">
         <div class="stub-card-header">
-          <span class="stub-name">ORCHESTRATOR BRIDGE (STUB)</span>
+          <span class="stub-name">JARVISER BRIDGE · PUBLIC GATEWAY</span>
           <span class="stub-state connected" id="orchStubState">SYNCED</span>
         </div>
         <div class="stub-endpoint-row">
@@ -1644,20 +1668,16 @@ body { color: var(--parchment-light); }
     hudToggleBtn.setAttribute('aria-expanded', String(!hidden));
   });
 
-  // Fullscreen mode for the complete atlas module.
-  const fullscreenBtn = document.getElementById('fullscreenBtn');
-  fullscreenBtn.addEventListener('click', async () => {
-    try {
-      if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
-      else await document.exitFullscreen();
-    } catch (error) {
-      fullscreenBtn.title = 'Fullscreen is unavailable in this browser context';
-    }
+  // Prominent full-screen control expands the complete atlas module.
+  const fullscreenBtn=document.getElementById('fullscreenBtn'), atlasModule=document.getElementById('atlas3dModule');
+  fullscreenBtn.addEventListener('click',async()=>{
+    try{if(!document.fullscreenElement)await atlasModule.requestFullscreen();else await document.exitFullscreen();}
+    catch(error){fullscreenBtn.title='Full screen blocked by browser or embedding context';fullscreenBtn.querySelector('span').textContent='FULL SCREEN UNAVAILABLE';}
   });
-  document.addEventListener('fullscreenchange', () => {
-    const active = Boolean(document.fullscreenElement);
-    fullscreenBtn.textContent = active ? '⤢' : '⛶';
-    fullscreenBtn.title = active ? 'Exit full screen' : 'Open full screen';
+  document.addEventListener('fullscreenchange',()=>{
+    const active=Boolean(document.fullscreenElement);
+    fullscreenBtn.querySelector('span').textContent=active?'EXIT FULL SCREEN':'FULL SCREEN';
+    fullscreenBtn.title=active?'Exit full screen':'Expand the map to full screen';
     requestAnimationFrame(handleResize);
   });
 
@@ -1680,8 +1700,8 @@ body { color: var(--parchment-light); }
   function appendStubLog(container, message) {
     const line = document.createElement('div');
     line.className = 'stub-log-line';
-    line.innerHTML = `<span class="stub-log-ts">[${formatUtcShort()}]</span> ${message}`;
-    container.prepend(line);
+    const stamp=document.createElement("span");stamp.className="stub-log-ts";stamp.textContent="["+formatUtcShort()+"] ";
+    line.append(stamp,document.createTextNode(String(message)));container.prepend(line);
     while (container.children.length > 14) {
       container.removeChild(container.lastChild);
     }
@@ -1698,42 +1718,56 @@ body { color: var(--parchment-light); }
   });
   closeDrawerBtn.addEventListener('click', () => setDrawerOpen(false));
 
-  // News Feed Adapter Stub
-  let newsPolling = true;
-  const sampleNewsEvents = [
-    { headline: 'Sovereign bond liquidity surge in Western Hub', nodeIdx: 0, yieldDelta: '+0.24%', process: 'News Adapter → Capital Inflow Rebalance at Western Hub' },
-    { headline: 'Eurasian compute cluster reaches 99.4% utilization', nodeIdx: 2, yieldDelta: '+0.38%', process: 'News Adapter → High-Density Compute Dispatch Spike' },
-    { headline: 'Atlantic quantum relay firmware attestation verified', nodeIdx: 5, yieldDelta: '+0.15%', process: 'News Adapter → Low-Latency Clearing Route Verified' }
-  ];
-  let newsEventCursor = 0;
-
-  function triggerSimulatedNewsEvent(customItem) {
-    const item = customItem || sampleNewsEvents[newsEventCursor % sampleNewsEvents.length];
-    newsEventCursor += 1;
-    const nodes = LAYERS[currentLayerKey].nodes;
-    const targetIdx = item.nodeIdx % nodes.length;
-    selectedNodeIndex = targetIdx;
-    nodes[targetIdx].yield = item.yieldDelta;
-    nodes[targetIdx].process = item.process;
-    rebuildActiveLayer(currentLayerKey);
-    appendStubLog(newsLog, `NEWS: ${item.headline} (${nodes[targetIdx].id})`);
+  // TRAMPILLERA MEDIA FeedBridge: RSS items are unverified until editorial review.
+  let newsPolling=true,newsItems=[],newsRequestBusy=false;
+  const newsEndpointInput=document.getElementById('newsEndpointInput'),newsTicker=document.getElementById('atlasNewsTicker');
+  const newsToggleBtn=document.getElementById('newsToggleBtn'),newsPushEventBtn=document.getElementById('newsPushEventBtn');
+  function renderNewsTicker(items){
+    newsTicker.replaceChildren();
+    if(!items.length){const empty=document.createElement('span');empty.className='ticker-empty';empty.textContent='No feed items returned. Waiting for the next publication.';newsTicker.append(empty);return;}
+    items.slice(0,18).forEach((item,index)=>{
+      const link=document.createElement('a');link.href=item.link;link.target='_blank';link.rel='noopener noreferrer';link.textContent=item.title||'Untitled dispatch';
+      const state=document.createElement('span');state.className='ticker-item-state';state.textContent='UNVERIFIED';newsTicker.append(link,state);
+      if(index<Math.min(items.length,18)-1)newsTicker.append(document.createTextNode(' · '));
+    });
   }
+  async function refreshNewsFeed(){
+    if(!newsPolling||newsRequestBusy)return;newsRequestBusy=true;newsStubState.textContent='SYNCING';newsStubState.className='stub-state paused';
+    try{
+      const endpoint=new URL(newsEndpointInput.value.trim());if(endpoint.protocol!=='https:')throw new Error('FeedBridge endpoint must use HTTPS.');
+      const response=await fetch(endpoint.href,{headers:{'Accept':'application/json'},signal:AbortSignal.timeout(12000),cache:'no-store'});
+      if(!response.ok)throw new Error('FeedBridge HTTP '+response.status);
+      const payload=await response.json();if(!Array.isArray(payload.items))throw new Error('FeedBridge response has no items array.');
+      newsItems=payload.items.filter(item=>item&&typeof item.title==='string'&&/^https:\/\//i.test(item.link||''));renderNewsTicker(newsItems);
+      newsStubState.textContent='LIVE · '+newsItems.length;newsStubState.className='stub-state connected';connectorLed.style.background='#38d960';
+      appendStubLog(newsLog,'FeedBridge connected · '+newsItems.length+' RSS items · all remain UNVERIFIED pending editorial review.');
+      newsItems.slice(0,5).forEach(item=>appendStubLog(newsLog,'UNVERIFIED · '+(item.source||'Unknown source')+' · '+item.title));
+    }catch(error){newsStubState.textContent='OFFLINE';newsStubState.className='stub-state paused';connectorLed.style.background='#b57c1c';appendStubLog(newsLog,'FeedBridge error · '+(error.message||'request failed'));if(!newsItems.length)renderNewsTicker([]);}
+    finally{newsRequestBusy=false;}
+  }
+  document.getElementById('newsSaveBtn').addEventListener('click',()=>{appendStubLog(newsLog,'FeedBridge endpoint set → '+newsEndpointInput.value.trim());refreshNewsFeed();});
+  newsToggleBtn.addEventListener('click',function(){newsPolling=!newsPolling;this.textContent=newsPolling?'Pause Poll':'Resume Poll';newsStubState.textContent=newsPolling?'SYNCING':'PAUSED';newsStubState.className='stub-state '+(newsPolling?'connected':'paused');appendStubLog(newsLog,newsPolling?'Feed polling resumed.':'Feed polling paused.');if(newsPolling)refreshNewsFeed();});
+  newsPushEventBtn.addEventListener('click',refreshNewsFeed);refreshNewsFeed();setInterval(refreshNewsFeed,5*60*1000);
 
-  document.getElementById('newsSaveBtn').addEventListener('click', () => {
-    const url = document.getElementById('newsEndpointInput').value.trim();
-    appendStubLog(newsLog, `Endpoint bound → ${url || 'mock://news-stub'}`);
-  });
-
-  document.getElementById('newsToggleBtn').addEventListener('click', function () {
-    newsPolling = !newsPolling;
-    this.textContent = newsPolling ? 'Pause Poll' : 'Resume Poll';
-    newsStubState.textContent = newsPolling ? 'STREAMING' : 'PAUSED';
-    newsStubState.className = 'stub-state ' + (newsPolling ? 'connected' : 'paused');
-    appendStubLog(newsLog, newsPolling ? 'Feed polling resumed.' : 'Feed polling paused.');
-  });
-
-  document.getElementById('newsPushEventBtn').addEventListener('click', () => {
-    triggerSimulatedNewsEvent();
+  // JARVISER public assistant gateway; provider credentials remain server-side.
+  const jarviserToggleBtn=document.getElementById('jarviserToggleBtn'),jarviserPanel=document.getElementById('jarviserPanel');
+  const jarviserCloseBtn=document.getElementById('jarviserCloseBtn'),jarviserForm=document.getElementById('jarviserForm');
+  const jarviserMessage=document.getElementById('jarviserMessage'),jarviserTranscript=document.getElementById('jarviserTranscript');
+  const jarviserStatus=document.getElementById('jarviserStatus'),jarviserSendBtn=document.getElementById('jarviserSendBtn');
+  const JARVISER_CHAT_ENDPOINT='https://trampillera.onrender.com/api/ai/chat';
+  function addJarviserMessage(value,role){const p=document.createElement('p');p.className=role==='user'?'jarviser-user':'jarviser-reply';p.textContent=value;jarviserTranscript.append(p);jarviserTranscript.scrollTop=jarviserTranscript.scrollHeight;}
+  function setJarviserOpen(open){jarviserPanel.hidden=!open;jarviserToggleBtn.setAttribute('aria-expanded',String(open));if(open)jarviserMessage.focus();}
+  jarviserToggleBtn.addEventListener('click',()=>setJarviserOpen(jarviserPanel.hidden));jarviserCloseBtn.addEventListener('click',()=>setJarviserOpen(false));
+  jarviserForm.addEventListener('submit',async event=>{
+    event.preventDefault();const message=jarviserMessage.value.trim();if(!message||jarviserSendBtn.disabled)return;
+    addJarviserMessage(message,'user');jarviserMessage.value='';jarviserSendBtn.disabled=true;jarviserStatus.textContent='JARVISER IS THINKING…';
+    try{
+      const response=await fetch(JARVISER_CHAT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({message}),signal:AbortSignal.timeout(30000)});
+      const payload=await response.json().catch(()=>({}));if(!response.ok)throw new Error(payload.error||('Gateway HTTP '+response.status));
+      if(typeof payload.reply!=='string'||!payload.reply.trim())throw new Error('JARVISER returned an empty response.');
+      addJarviserMessage(payload.reply,'assistant');jarviserStatus.textContent='RESPONSE VIA '+String(payload.provider||'JARVISER').toUpperCase()+' · '+String(payload.model||'MODEL');
+    }catch(error){addJarviserMessage('Gateway unavailable: '+(error.message||'request failed'),'assistant');jarviserStatus.textContent='CONNECTION ERROR · CHECK PUBLIC GATEWAY';}
+    finally{jarviserSendBtn.disabled=false;jarviserMessage.focus();}
   });
 
   // Orchestrator Bridge Adapter Stub
