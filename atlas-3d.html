@@ -1753,6 +1753,7 @@ body { color: var(--parchment-light); }
   const jarviserStatus=document.getElementById('jarviserStatus'),jarviserSendBtn=document.getElementById('jarviserSendBtn');
   const jarviserDrawerState=document.getElementById('jarviserDrawerState');
   const JARVISER_CHAT_ENDPOINT='https://trampillera.onrender.com/api/ai/chat';
+  const jarviserSessionHistory=[];
   function addJarviserMessage(value,role){const p=document.createElement('p');p.className=role==='user'?'jarviser-user':'jarviser-reply';p.textContent=value;jarviserTranscript.append(p);jarviserTranscript.scrollTop=jarviserTranscript.scrollHeight;}
   function setJarviserOpen(open){jarviserPanel.hidden=!open;jarviserToggleBtn.setAttribute('aria-expanded',String(open));if(open)jarviserMessage.focus();}
   jarviserToggleBtn.addEventListener('click',()=>setJarviserOpen(jarviserPanel.hidden));jarviserCloseBtn.addEventListener('click',()=>setJarviserOpen(false));
@@ -1760,11 +1761,12 @@ body { color: var(--parchment-light); }
   jarviserForm.addEventListener('submit',async event=>{
     event.preventDefault();const message=jarviserMessage.value.trim();if(!message||jarviserSendBtn.disabled)return;
     addJarviserMessage(message,'user');jarviserMessage.value='';jarviserSendBtn.disabled=true;jarviserStatus.textContent='JARVISER IS THINKING…';
+    const conversation=[...jarviserSessionHistory,{role:'user',content:message}].slice(-12);
     try{
-      const response=await fetch(JARVISER_CHAT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({message}),signal:AbortSignal.timeout(30000)});
+      const response=await fetch(JARVISER_CHAT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({message,messages:conversation}),signal:AbortSignal.timeout(60000)});
       const payload=await response.json().catch(()=>({}));if(!response.ok){const gatewayError=new Error(payload.error||('Gateway HTTP '+response.status));gatewayError.code=payload.code||'';throw gatewayError;}
       if(typeof payload.reply!=='string'||!payload.reply.trim())throw new Error('JARVISER returned an empty response.');
-      addJarviserMessage(payload.reply,'assistant');jarviserStatus.textContent='RESPONSE VIA '+String(payload.provider||'JARVISER').toUpperCase()+' · '+String(payload.model||'MODEL');jarviserDrawerState.textContent='CONNECTED';jarviserDrawerState.className='stub-state connected';
+      addJarviserMessage(payload.reply,'assistant');jarviserSessionHistory.splice(0,jarviserSessionHistory.length,...[...conversation,{role:'assistant',content:payload.reply}].slice(-12));jarviserStatus.textContent='RESPONSE VIA '+String(payload.provider||'JARVISER').toUpperCase()+' · '+String(payload.model||'MODEL');jarviserDrawerState.textContent='CONNECTED';jarviserDrawerState.className='stub-state connected';
     }catch(error){
       if(error.code==='AI_PROVIDER_NOT_CONFIGURED'){
         addJarviserMessage('The JARVISER gateway is reachable, but its Qwen provider is not configured. Add QWEN_API_KEY and QWEN_API_URL to the main TRAMPILLERA Render service. No model request was sent.', 'assistant');
