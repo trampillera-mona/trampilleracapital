@@ -743,7 +743,7 @@ body { color: var(--parchment-light); }
   max-height: calc(100% - 84px);
 }
 .atlas-fullscreen-launcher,.atlas-jarviser-launcher{position:absolute;z-index:15;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid rgba(232,201,142,.8);border-radius:5px;background:linear-gradient(180deg,rgba(232,201,142,.97),rgba(188,145,80,.97));color:#1b120b;box-shadow:0 7px 22px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.65);font:700 10px "IBM Plex Mono",monospace;letter-spacing:.11em;cursor:pointer}
-.atlas-fullscreen-launcher{right:14px;top:14px}.atlas-fullscreen-launcher:hover,.atlas-jarviser-launcher:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.atlas-fullscreen-launcher{right:14px;top:14px;min-height:46px;padding:0 18px;border-width:2px;font-size:11px;box-shadow:0 8px 26px rgba(0,0,0,.72),0 0 0 3px rgba(232,201,142,.12),inset 0 1px 0 rgba(255,255,255,.72)}.atlas-fullscreen-launcher:hover,.atlas-jarviser-launcher:hover{filter:brightness(1.12);transform:translateY(-1px)}
 .atlas-jarviser-launcher{left:14px;top:14px;background:rgba(25,17,12,.94);color:var(--gold-bright)}
 .jarviser-panel{position:absolute;top:62px;left:14px;z-index:16;width:min(380px,calc(100% - 28px));max-height:calc(100% - 130px);display:flex;flex-direction:column;gap:9px;padding:12px;border:1px solid #9c825e;border-radius:6px;color:var(--ink-dark);background:linear-gradient(160deg,#e7d7bb,#c4aa80);box-shadow:0 16px 36px rgba(0,0,0,.78)}
 .jarviser-panel[hidden]{display:none}.jarviser-panel-head{display:flex;align-items:center;justify-content:space-between;font:700 11px "Cinzel",Georgia,serif}
@@ -776,7 +776,7 @@ body { color: var(--parchment-light); }
 @media (max-width: 720px) {
   .atlas-topbar{width:calc(100% - 12px);max-width:none;top:6px}.atlas-nav-right{gap:5px}
   .world-mode-btn{padding:4px 6px;font-size:9px}.layer-tab-btn{padding:4px 6px;font-size:11px}
-  .atlas-fullscreen-launcher{top:64px;right:8px;min-height:36px;padding:0 10px}.atlas-jarviser-launcher{top:64px;left:8px;min-height:36px;padding:0 10px}
+  .atlas-fullscreen-launcher{top:64px;right:8px;min-height:40px;padding:0 11px;font-size:9px}.atlas-jarviser-launcher{top:64px;left:8px;min-height:36px;padding:0 10px}
   .jarviser-panel{top:108px;left:8px;width:calc(100% - 16px)}
   .atlas-news-ticker{left:76px;right:50px;bottom:12px;height:32px;padding:0 7px;gap:7px}
   .ticker-label{font-size:8px}.ticker-track{font-size:10px}
@@ -830,7 +830,7 @@ body { color: var(--parchment-light); }
 
   <!-- Interactive 3D Canvas & Overlays -->
   <main class="atlas-stage" id="atlasStage">
-    <button type="button" class="atlas-fullscreen-launcher" id="fullscreenBtn" title="Expand the map to full screen">⛶ <span>FULL SCREEN</span></button>
+    <button type="button" class="atlas-fullscreen-launcher" id="fullscreenBtn" title="Open the map in full screen">⛶ <span>OPEN FULLSCREEN MAP</span></button>
     <button type="button" class="atlas-jarviser-launcher" id="jarviserToggleBtn" aria-expanded="false" aria-controls="jarviserPanel">✦ <span>JARVISER</span></button>
     <section class="jarviser-panel" id="jarviserPanel" aria-label="JARVISER assistant" hidden>
       <div class="jarviser-panel-head"><strong>JARVISER · CAPITAL DESK</strong><button type="button" id="jarviserCloseBtn" aria-label="Close JARVISER">×</button></div>
@@ -1667,12 +1667,12 @@ body { color: var(--parchment-light); }
   const fullscreenBtn=document.getElementById('fullscreenBtn'), atlasModule=document.getElementById('atlas3dModule');
   fullscreenBtn.addEventListener('click',async()=>{
     try{if(!document.fullscreenElement)await atlasModule.requestFullscreen();else await document.exitFullscreen();}
-    catch(error){fullscreenBtn.title='Full screen blocked by browser or embedding context';fullscreenBtn.querySelector('span').textContent='FULL SCREEN UNAVAILABLE';}
+    catch(error){fullscreenBtn.title='Full screen blocked by browser or embedding context';fullscreenBtn.querySelector('span').textContent='FULLSCREEN BLOCKED';}
   });
   document.addEventListener('fullscreenchange',()=>{
     const active=Boolean(document.fullscreenElement);
-    fullscreenBtn.querySelector('span').textContent=active?'EXIT FULL SCREEN':'FULL SCREEN';
-    fullscreenBtn.title=active?'Exit full screen':'Expand the map to full screen';
+    fullscreenBtn.querySelector('span').textContent=active?'EXIT FULLSCREEN':'OPEN FULLSCREEN MAP';
+    fullscreenBtn.title=active?'Exit full screen (Esc)':'Open the map in full screen';
     requestAnimationFrame(handleResize);
   });
 
@@ -1733,8 +1733,11 @@ body { color: var(--parchment-light); }
       if(!response.ok)throw new Error('FeedBridge HTTP '+response.status);
       const payload=await response.json();if(!Array.isArray(payload.items))throw new Error('FeedBridge response has no items array.');
       newsItems=payload.items.filter(item=>item&&typeof item.title==='string'&&/^https:\/\//i.test(item.link||''));renderNewsTicker(newsItems);
-      newsStubState.textContent='LIVE · '+newsItems.length;newsStubState.className='stub-state connected';connectorLed.style.background='#38d960';
-      appendStubLog(newsLog,'FeedBridge connected · '+newsItems.length+' RSS items · all remain UNVERIFIED pending editorial review.');
+      const feedSources=Array.isArray(payload.sources)?payload.sources:[];
+      const connectedSources=feedSources.filter(source=>source&&source.status==='CONNECTED').length;
+      newsStubState.textContent='LIVE · '+newsItems.length+' · '+connectedSources+'/'+feedSources.length+' FEEDS';newsStubState.className='stub-state connected';connectorLed.style.background='#38d960';
+      appendStubLog(newsLog,'FeedBridge connected · '+newsItems.length+' RSS items from '+connectedSources+'/'+feedSources.length+' feeds · all remain UNVERIFIED pending editorial review.');
+      feedSources.filter(source=>source&&source.status!=='CONNECTED').forEach(source=>appendStubLog(newsLog,'FEED UNAVAILABLE · '+(source.name||'Unknown source')+' · '+(source.error||'unavailable')));
       newsItems.slice(0,5).forEach(item=>appendStubLog(newsLog,'UNVERIFIED · '+(item.source||'Unknown source')+' · '+item.title));
     }catch(error){newsStubState.textContent='OFFLINE';newsStubState.className='stub-state paused';connectorLed.style.background='#b57c1c';appendStubLog(newsLog,'FeedBridge error · '+(error.message||'request failed'));if(!newsItems.length)renderNewsTicker([]);}
     finally{newsRequestBusy=false;}
@@ -1748,6 +1751,7 @@ body { color: var(--parchment-light); }
   const jarviserCloseBtn=document.getElementById('jarviserCloseBtn'),jarviserForm=document.getElementById('jarviserForm');
   const jarviserMessage=document.getElementById('jarviserMessage'),jarviserTranscript=document.getElementById('jarviserTranscript');
   const jarviserStatus=document.getElementById('jarviserStatus'),jarviserSendBtn=document.getElementById('jarviserSendBtn');
+  const jarviserDrawerState=document.getElementById('jarviserDrawerState');
   const JARVISER_CHAT_ENDPOINT='https://trampillera.onrender.com/api/ai/chat';
   function addJarviserMessage(value,role){const p=document.createElement('p');p.className=role==='user'?'jarviser-user':'jarviser-reply';p.textContent=value;jarviserTranscript.append(p);jarviserTranscript.scrollTop=jarviserTranscript.scrollHeight;}
   function setJarviserOpen(open){jarviserPanel.hidden=!open;jarviserToggleBtn.setAttribute('aria-expanded',String(open));if(open)jarviserMessage.focus();}
@@ -1758,10 +1762,17 @@ body { color: var(--parchment-light); }
     addJarviserMessage(message,'user');jarviserMessage.value='';jarviserSendBtn.disabled=true;jarviserStatus.textContent='JARVISER IS THINKING…';
     try{
       const response=await fetch(JARVISER_CHAT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({message}),signal:AbortSignal.timeout(30000)});
-      const payload=await response.json().catch(()=>({}));if(!response.ok)throw new Error(payload.error||('Gateway HTTP '+response.status));
+      const payload=await response.json().catch(()=>({}));if(!response.ok){const gatewayError=new Error(payload.error||('Gateway HTTP '+response.status));gatewayError.code=payload.code||'';throw gatewayError;}
       if(typeof payload.reply!=='string'||!payload.reply.trim())throw new Error('JARVISER returned an empty response.');
-      addJarviserMessage(payload.reply,'assistant');jarviserStatus.textContent='RESPONSE VIA '+String(payload.provider||'JARVISER').toUpperCase()+' · '+String(payload.model||'MODEL');
-    }catch(error){addJarviserMessage('Gateway unavailable: '+(error.message||'request failed'),'assistant');jarviserStatus.textContent='CONNECTION ERROR · CHECK PUBLIC GATEWAY';}
+      addJarviserMessage(payload.reply,'assistant');jarviserStatus.textContent='RESPONSE VIA '+String(payload.provider||'JARVISER').toUpperCase()+' · '+String(payload.model||'MODEL');jarviserDrawerState.textContent='CONNECTED';jarviserDrawerState.className='stub-state connected';
+    }catch(error){
+      if(error.code==='AI_PROVIDER_NOT_CONFIGURED'){
+        addJarviserMessage('The JARVISER gateway is reachable, but its Qwen provider is not configured. Add QWEN_API_KEY and QWEN_API_URL to the main TRAMPILLERA Render service. No model request was sent.', 'assistant');
+        jarviserStatus.textContent='PROVIDER NOT CONFIGURED · QWEN';jarviserDrawerState.textContent='PROVIDER MISSING';jarviserDrawerState.className='stub-state paused';
+      }else{
+        addJarviserMessage('Gateway unavailable: '+(error.message||'request failed'),'assistant');jarviserStatus.textContent='CONNECTION ERROR · CHECK PUBLIC GATEWAY';jarviserDrawerState.textContent='GATEWAY ERROR';jarviserDrawerState.className='stub-state paused';
+      }
+    }
     finally{jarviserSendBtn.disabled=false;jarviserMessage.focus();}
   });
 
