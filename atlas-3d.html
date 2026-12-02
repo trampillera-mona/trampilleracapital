@@ -708,10 +708,64 @@ body { color: var(--parchment-light); }
   border-radius: 0;
   box-shadow: none;
 }
+.atlas-topbar {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  transform: translateX(-50%);
+  z-index: 12;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 7px 10px;
+  border: 1px solid rgba(199, 162, 101, 0.55);
+  border-radius: 5px;
+  background: rgba(25, 17, 12, 0.86);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.55);
+}
+.atlas-title-group { display: none; }
+.atlas-nav-right { flex-wrap: wrap; justify-content: center; gap: 7px; }
 .atlas-stage { min-height: 0; }
+.telemetry-hud {
+  top: 70px;
+  left: 14px;
+  z-index: 10;
+  max-height: calc(100% - 92px);
+  overflow-y: auto;
+}
+.telemetry-hud.is-hidden { display: none; }
+.connectors-drawer {
+  top: 70px;
+  right: 14px;
+  z-index: 11;
+  max-height: calc(100% - 84px);
+}
+#fullscreenBtn { font-size: 19px; line-height: 1; }
+:fullscreen, :fullscreen body {
+  width: 100vw;
+  height: 100vh;
+  background: #130e0b;
+}
+:fullscreen .atlas-3d-module {
+  width: 100vw;
+  height: 100vh;
+  min-height: 0;
+}
+:fullscreen .atlas-stage { min-height: 0; }
 @media (max-height: 520px) {
-  .atlas-topbar { padding-top: 6px; padding-bottom: 6px; }
-  .telemetry-hud { top: 8px; left: 8px; transform: scale(.88); transform-origin: top left; }
+  .atlas-topbar { top: 6px; padding-top: 5px; padding-bottom: 5px; }
+  .telemetry-hud { top: 58px; left: 8px; transform: scale(.88); transform-origin: top left; }
+  .connectors-drawer { top: 58px; right: 8px; }
+}
+@media (max-width: 720px) {
+  .atlas-topbar { width: calc(100% - 12px); max-width: none; top: 6px; }
+  .atlas-nav-right { gap: 5px; }
+  .world-mode-btn { padding: 4px 6px; font-size: 9px; }
+  .layer-tab-btn { padding: 4px 6px; font-size: 11px; }
+  .telemetry-hud { top: 112px; left: 8px; width: min(300px, calc(100% - 16px)); }
+  .connectors-drawer { top: 112px; right: 8px; width: min(340px, calc(100% - 16px)); }
 }
 </style>
 </head>
@@ -729,7 +783,6 @@ body { color: var(--parchment-light); }
         <path d="M4.5 7.5c2.2 1 4.8 1.5 7.5 1.5s5.3-.5 7.5-1.5"/>
         <path d="M4.5 16.5c2.2-1 4.8-1.5 7.5-1.5s5.3.5 7.5 1.5"/>
       </svg>
-      <span>GLOBAL ATLAS</span>
       <span class="atlas-layer-tag" id="layerBadge">3D · TERRA</span>
     </div>
 
@@ -748,12 +801,15 @@ body { color: var(--parchment-light); }
         <button type="button" class="layer-tab-btn" data-layer="Multiverse">Multiverse</button>
       </div>
 
+      <button type="button" class="connectors-toggle-btn" id="hudToggleBtn" aria-expanded="true" aria-controls="telemetryHud">HUD</button>
+
       <button type="button" class="connectors-toggle-btn" id="connectorsToggleBtn" aria-expanded="false" aria-controls="connectorsDrawer">
         <span class="connector-led" id="connectorLed"></span>
         <span>CONNECTORS</span>
       </button>
 
       <button type="button" class="atlas-arrow-btn" id="cycleProcessBtn" title="Cycle Active Process / Focus Next Node" aria-label="Next Process">→</button>
+      <button type="button" class="atlas-arrow-btn" id="fullscreenBtn" title="Open full screen" aria-label="Open full screen">⛶</button>
     </div>
   </header>
 
@@ -1580,6 +1636,31 @@ body { color: var(--parchment-light); }
     rebuildActiveLayer(currentLayerKey);
   });
 
+  // Floating telemetry panel toggle.
+  const telemetryHud = document.getElementById('telemetryHud');
+  const hudToggleBtn = document.getElementById('hudToggleBtn');
+  hudToggleBtn.addEventListener('click', () => {
+    const hidden = telemetryHud.classList.toggle('is-hidden');
+    hudToggleBtn.setAttribute('aria-expanded', String(!hidden));
+  });
+
+  // Fullscreen mode for the complete atlas module.
+  const fullscreenBtn = document.getElementById('fullscreenBtn');
+  fullscreenBtn.addEventListener('click', async () => {
+    try {
+      if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+      else await document.exitFullscreen();
+    } catch (error) {
+      fullscreenBtn.title = 'Fullscreen is unavailable in this browser context';
+    }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    const active = Boolean(document.fullscreenElement);
+    fullscreenBtn.textContent = active ? '⤢' : '⛶';
+    fullscreenBtn.title = active ? 'Exit full screen' : 'Open full screen';
+    requestAnimationFrame(handleResize);
+  });
+
   // ================= CONNECTOR STUBS (NEWS FEED + ORCHESTRATOR BRIDGE) =================
   const connectorsDrawer = document.getElementById('connectorsDrawer');
   const connectorsToggleBtn = document.getElementById('connectorsToggleBtn');
@@ -1714,6 +1795,7 @@ body { color: var(--parchment-light); }
     renderer.setSize(w, h);
   }
   window.addEventListener('resize', handleResize);
+  if ('ResizeObserver' in window) new ResizeObserver(handleResize).observe(stage);
 
   // Initialize scene & start animation loop on load
   rebuildActiveLayer(currentLayerKey);
