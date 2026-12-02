@@ -1317,7 +1317,7 @@ body.compact-tables .cap-table td,body.compact-tables .cap-table th{padding:6px 
       <div class="nav-status">
         <span class="online-badge"><span class="online-dot"></span>SYSTEM ONLINE</span>
         <span class="utc-clock" id="utcClock">02.12.2026 &nbsp;14:33 UTC</span>
-      </div>
+      </div><button type="button" class="cap-theme-toggle" id="capitalThemeToggle" aria-label="Switch to day mode">☀ DAY</button>
     </div>
   </div>
 
@@ -1327,6 +1327,43 @@ body.compact-tables .cap-table td,body.compact-tables .cap-table th{padding:6px 
 <div class="cap-toast" id="capitalToast" role="status" aria-live="polite"></div>
 <div id="capitalModalRoot"></div>
 
+
+<style id="capital-inner-global-controls">
+/* Inner-page day/night mode */
+body.cap-day{background-color:#e8deca!important;color:#302216!important;background-image:radial-gradient(ellipse 90% 45% at 50% 0%,rgba(255,250,236,.95),transparent 68%),repeating-linear-gradient(0deg,rgba(92,65,34,.035) 0 1px,transparent 1px 4px),linear-gradient(180deg,#f0e7d5 0%,#e5d8c1 55%,#d8c7a9 100%)!important}
+body.cap-day .masthead-banner{background:linear-gradient(90deg,rgba(237,224,200,.94),rgba(226,207,172,.72) 52%,rgba(237,224,200,.94)),linear-gradient(180deg,#e7d6b6,#cbb58e)!important;border-color:#a78a5c}
+body.cap-day .brand-tagline h1,body.cap-day .brand-tagline p,body.cap-day .masthead-quote{color:#352418!important;text-shadow:0 1px 2px rgba(255,255,255,.65)!important}
+body.cap-day .masthead-quote cite,body.cap-day .ecosystem-text,body.cap-day .ecosystem-text strong{color:#594127!important}
+body.cap-day .nav-ribbon{background:linear-gradient(180deg,#e4d2b0,#cdb58c 55%,#bca17a)!important;border-color:#92734b;box-shadow:0 4px 12px rgba(63,43,22,.2)}
+body.cap-day .nav-item,body.cap-day .nav-status,body.cap-day .utc-clock{color:#382719!important}
+body.cap-day .nav-item:hover{background:rgba(255,255,255,.3);color:#7c141d!important}
+body.cap-day .nav-item.active{color:#fff1d9!important}
+body.cap-day .bottom-bar,body.cap-day .capital-footer-extended{background:linear-gradient(180deg,#d6c29e,#c5ad82)!important;color:#3a2919!important;border-color:#9a7c50}
+body.cap-day .bottom-bar a,body.cap-day .bottom-bar span,body.cap-day .footer-center,body.cap-day .footer-right{color:#3a2919}
+body.cap-day .cap-home-feature-row{filter:drop-shadow(0 4px 8px rgba(60,40,20,.12))}
+.cap-theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:30px;padding:5px 10px;border:1px solid rgba(199,162,101,.72);border-radius:3px;background:linear-gradient(180deg,#3a2a1d,#21170f);color:#f0dfbd;font:10px "IBM Plex Mono",monospace;letter-spacing:.08em;cursor:pointer;white-space:nowrap}
+.cap-theme-toggle:hover{filter:brightness(1.18)}
+body.cap-day .cap-theme-toggle{background:linear-gradient(180deg,#f5ead5,#d8c39e);color:#392819;border-color:#9b7c4d}
+.cap-media-ticker{position:relative;display:flex;align-items:center;gap:0;width:calc(100% - 40px);max-width:1720px;min-height:38px;margin:12px auto 0;overflow:hidden;border:1px solid #86653e;border-radius:3px;background:linear-gradient(180deg,#2b1c14,#170f0b);box-shadow:inset 0 1px 0 rgba(255,210,175,.13),0 4px 12px rgba(0,0,0,.25);color:#e8d6b7}
+.cap-media-ticker-label{position:relative;z-index:2;flex:0 0 auto;display:flex;align-items:center;gap:8px;align-self:stretch;padding:0 13px;background:linear-gradient(180deg,#8c1923,#5b0d14);border-right:1px solid #b58a53;color:#fff0d7;font:600 10px "Cinzel",Georgia,serif;letter-spacing:.1em}
+.cap-media-ticker-led{width:7px;height:7px;border-radius:50%;background:#d6a65e;box-shadow:0 0 8px rgba(214,166,94,.65)}
+.cap-media-ticker-track{min-width:0;flex:1;overflow:hidden;white-space:nowrap}
+.cap-media-ticker-message{display:inline-block;padding-left:100%;animation:capTickerScroll 34s linear infinite;color:#e2cfad;font:10px "IBM Plex Mono",monospace;letter-spacing:.08em}
+.cap-media-ticker:hover .cap-media-ticker-message{animation-play-state:paused}
+.cap-media-ticker-link{flex:0 0 auto;padding:0 12px;color:#e4bd7d;text-decoration:none;font:9px "Cinzel",Georgia,serif;letter-spacing:.08em}
+.cap-media-ticker-link:hover{color:#fff0d7}
+@keyframes capTickerScroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+body.cap-day .cap-media-ticker{background:linear-gradient(180deg,#f4ead7,#dfcda9);border-color:#a78a5c;color:#382719}
+body.cap-day .cap-media-ticker-message{color:#4a3420}
+body.cap-day .cap-media-ticker-link{color:#7c141d}
+@media(max-width:640px){.cap-media-ticker{width:calc(100% - 24px);min-height:36px}.cap-media-ticker-label{padding:0 9px;font-size:9px}.cap-media-ticker-link{padding:0 8px;font-size:8px}.cap-theme-toggle{font-size:9px;padding:4px 7px}.nav-status{gap:8px!important}}
+@media(prefers-reduced-motion:reduce){.cap-media-ticker-message{animation:none;padding-left:12px}}
+</style>
+<div class="cap-media-ticker" role="region" aria-label="TRAMPILLERA MEDIA news ticker">
+  <div class="cap-media-ticker-label"><span class="cap-media-ticker-led"></span> MEDIA NEWS</div>
+  <div class="cap-media-ticker-track"><span class="cap-media-ticker-message" id="capitalMediaTickerMessage">TRAMPILLERA MEDIA · NEWS FEED NOT CONNECTED · LIVE HEADLINES WILL APPEAR HERE WHEN THE EDITORIAL FEED IS PUBLISHED · NO SIMULATED NEWS</span></div>
+  <a class="cap-media-ticker-link" href="https://trampillera-media-framework.onrender.com/" target="_blank" rel="noopener noreferrer">OPEN MEDIA ↗</a>
+</div>
 
 <style>
 .cap-home-feature-row{width:100%;max-width:1760px;margin:14px auto 0;padding:0 20px;display:grid;grid-template-columns:315px minmax(0,1fr);gap:14px;align-items:stretch}
@@ -1567,5 +1604,8 @@ const page=(location.pathname.split('/').pop()||'index.html').replace('.html',''
 })();
 </script>
 
+<script id="capital-inner-theme-controller">
+(()=>{const key="trampillera-capital-theme";const btn=document.getElementById("capitalThemeToggle");if(!btn)return;const apply=mode=>{document.body.classList.toggle("cap-day",mode==="day");btn.textContent=mode==="day"?"☀ DAY":"☾ NIGHT";btn.setAttribute("aria-label","Switch to "+(mode==="day"?"night":"day")+" mode");btn.setAttribute("aria-pressed",String(mode==="day"));document.documentElement.style.colorScheme=mode==="day"?"light":"dark";try{localStorage.setItem(key,mode)}catch(_){}};let saved="night";try{saved=localStorage.getItem(key)||"night"}catch(_){}apply(saved==="day"?"day":"night");btn.addEventListener("click",()=>apply(document.body.classList.contains("cap-day")?"night":"day"));})();
+</script>
 </body>
 </html>
