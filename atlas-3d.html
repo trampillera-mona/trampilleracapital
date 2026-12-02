@@ -907,21 +907,16 @@ body { color: var(--parchment-light); }
         <div class="stub-log" id="newsLog" aria-live="polite"></div>
       </div>
 
-      <!-- 2. Orchestrator Bridge Adapter Stub -->
+      <!-- JARVISER public assistant gateway -->
       <div class="stub-card">
         <div class="stub-card-header">
-          <span class="stub-name">JARVISER BRIDGE · PUBLIC GATEWAY</span>
-          <span class="stub-state connected" id="orchStubState">SYNCED</span>
+          <span class="stub-name">JARVISER · PUBLIC ASSISTANT</span>
+          <span class="stub-state paused" id="jarviserDrawerState">READY TO TEST</span>
         </div>
-        <div class="stub-endpoint-row">
-          <input type="text" class="stub-input" id="orchEndpointInput" value="https://orchestrator.trampillera.local/api/v1/dispatch" aria-label="Orchestrator Endpoint URL">
-          <button type="button" class="stub-btn" id="orchSaveBtn">Apply</button>
-        </div>
+        <p style="font-size:11px;line-height:1.5;margin:0 0 8px;color:var(--ink-mid)">Open the JARVISER desk to send a real request through the TRAMPILLERA public AI gateway. Provider response and model are shown in the desk. No simulated dispatch is performed.</p>
         <div class="stub-btn-row">
-          <button type="button" class="stub-btn" id="orchHeartbeatBtn">Ping Sync</button>
-          <button type="button" class="stub-btn crimson" id="orchDispatchBtn">Dispatch Workflow Tick</button>
+          <button type="button" class="stub-btn crimson" id="jarviserDrawerOpenBtn">Open JARVISER Desk</button>
         </div>
-        <div class="stub-log" id="orchLog" aria-live="polite"></div>
       </div>
     </section>
 
@@ -1688,9 +1683,7 @@ body { color: var(--parchment-light); }
   const connectorLed = document.getElementById('connectorLed');
 
   const newsLog = document.getElementById('newsLog');
-  const orchLog = document.getElementById('orchLog');
   const newsStubState = document.getElementById('newsStubState');
-  const orchStubState = document.getElementById('orchStubState');
 
   function formatUtcShort() {
     const now = new Date();
@@ -1758,6 +1751,7 @@ body { color: var(--parchment-light); }
   function addJarviserMessage(value,role){const p=document.createElement('p');p.className=role==='user'?'jarviser-user':'jarviser-reply';p.textContent=value;jarviserTranscript.append(p);jarviserTranscript.scrollTop=jarviserTranscript.scrollHeight;}
   function setJarviserOpen(open){jarviserPanel.hidden=!open;jarviserToggleBtn.setAttribute('aria-expanded',String(open));if(open)jarviserMessage.focus();}
   jarviserToggleBtn.addEventListener('click',()=>setJarviserOpen(jarviserPanel.hidden));jarviserCloseBtn.addEventListener('click',()=>setJarviserOpen(false));
+  document.getElementById('jarviserDrawerOpenBtn').addEventListener('click',()=>setJarviserOpen(true));
   jarviserForm.addEventListener('submit',async event=>{
     event.preventDefault();const message=jarviserMessage.value.trim();if(!message||jarviserSendBtn.disabled)return;
     addJarviserMessage(message,'user');jarviserMessage.value='';jarviserSendBtn.disabled=true;jarviserStatus.textContent='JARVISER IS THINKING…';
@@ -1770,55 +1764,8 @@ body { color: var(--parchment-light); }
     finally{jarviserSendBtn.disabled=false;jarviserMessage.focus();}
   });
 
-  // Orchestrator Bridge Adapter Stub
-  const orchestratorJobs = [
-    { jobId: 'JOB-8841', cmd: 'REBALANCE_CORRIDOR', desc: 'Orchestrator → Corridor Liquidity & Route Weight Sync' },
-    { jobId: 'JOB-8842', cmd: 'VERIFY_REGISTRY_SEAL', desc: 'Orchestrator → Cryptographic Ledger Attestation Pass' },
-    { jobId: 'JOB-8843', cmd: 'SCALE_DISTRICT_LOD', desc: 'Orchestrator → Procedural District Telemetry Allocation' }
-  ];
-  let orchCursor = 0;
-
-  function dispatchOrchestratorTick(pingOnly) {
-    const nodes = LAYERS[currentLayerKey].nodes;
-    const activeNode = nodes[selectedNodeIndex];
-    if (pingOnly) {
-      orchStubState.textContent = 'SYNCED';
-      orchStubState.className = 'stub-state connected';
-      connectorLed.style.background = '#38d960';
-      appendStubLog(orchLog, `SYNC OK · ${nodes.length} nodes · ${currentWorldMode} / ${currentAnalyticLayer}`);
-      return;
-    }
-
-    const job = orchestratorJobs[orchCursor % orchestratorJobs.length];
-    orchCursor += 1;
-    activeNode.status = 'VERIFIED';
-    activeNode.process = `${job.desc} [${job.jobId}]`;
-    updateHud();
-    appendStubLog(orchLog, `DISPATCH ${job.cmd} (${job.jobId}) → ${activeNode.id}`);
-  }
-
-  document.getElementById('orchSaveBtn').addEventListener('click', () => {
-    const url = document.getElementById('orchEndpointInput').value.trim();
-    appendStubLog(orchLog, `Bridge target set → ${url || 'mock://orchestrator-stub'}`);
-  });
-
-  document.getElementById('orchHeartbeatBtn').addEventListener('click', () => {
-    dispatchOrchestratorTick(true);
-  });
-
-  document.getElementById('orchDispatchBtn').addEventListener('click', () => {
-    dispatchOrchestratorTick(false);
-  });
-
-  // Seed initial stub logs & periodic background heartbeat/news stub ticks
-  appendStubLog(newsLog, 'Adapter initialized in stub mode.');
-  appendStubLog(orchLog, 'Bridge handshake complete with federated orchestrator.');
-
-  setInterval(() => {
-    if (newsPolling) {
-      appendStubLog(newsLog, `Heartbeat check (${currentWorldMode}) · 0 anomalies`);
-    }
-  }, 14000);
+  const jarviserDrawerOpenBtn=document.getElementById('jarviserDrawerOpenBtn');
+  jarviserDrawerOpenBtn.addEventListener('click',()=>setJarviserOpen(true));
 
   // Resize handler
   function handleResize() {
