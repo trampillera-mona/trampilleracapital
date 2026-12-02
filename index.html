@@ -666,10 +666,22 @@ body {
 
 .atlas-viewport {
   position: relative;
+  display: flex;
   flex: 1;
+  min-height: 405px;
   background:
     radial-gradient(ellipse 68% 62% at 50% 48%, #34251a 0%, #1e150f 62%, #110b08 100%);
   overflow: hidden;
+}
+
+.atlas-3d-embed {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 405px;
+  flex: 1 1 auto;
+  border: 0;
+  background: #130e0b;
 }
 
 .atlas-map-svg {
@@ -1529,211 +1541,16 @@ body.compact-tables .cap-table td,body.compact-tables .cap-table th{padding:6px 
           </div>
         </div>
 
-        <div class="atlas-viewport">
-          <svg class="atlas-map-svg" id="atlasMapSvg" viewBox="0 0 1000 470" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <radialGradient id="oceanGlow" cx="50%" cy="48%" r="58%">
-                <stop offset="0%" stop-color="#3c2b1e"/>
-                <stop offset="65%" stop-color="#1e150f"/>
-                <stop offset="100%" stop-color="#0f0a07"/>
-              </radialGradient>
-              <linearGradient id="continentParchment" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#d2ba92"/>
-                <stop offset="50%" stop-color="#ad8f65"/>
-                <stop offset="100%" stop-color="#876b46"/>
-              </linearGradient>
-              <radialGradient id="beaconHalo" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#ff3b47" stop-opacity="0.85"/>
-                <stop offset="45%" stop-color="#c91e2b" stop-opacity="0.35"/>
-                <stop offset="100%" stop-color="#c91e2b" stop-opacity="0"/>
-              </radialGradient>
-              <filter id="landShadow" x="-10%" y="-10%" width="120%" height="120%">
-                <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#090604" flood-opacity="0.85"/>
-              </filter>
-            </defs>
-
-            <!-- Background Ocean -->
-            <rect width="1000" height="470" fill="url(#oceanGlow)"/>
-
-            <!-- Cartographic Latitude / Longitude & Rhumb Lines -->
-            <g stroke="rgba(214, 184, 134, 0.14)" stroke-width="0.7" fill="none">
-              <line x1="0" y1="78" x2="1000" y2="78"/>
-              <line x1="0" y1="156" x2="1000" y2="156"/>
-              <line x1="0" y1="235" x2="1000" y2="235" stroke-dasharray="4 4"/>
-              <line x1="0" y1="314" x2="1000" y2="314"/>
-              <line x1="0" y1="392" x2="1000" y2="392"/>
-              <line x1="166" y1="0" x2="166" y2="470"/>
-              <line x1="333" y1="0" x2="333" y2="470"/>
-              <line x1="500" y1="0" x2="500" y2="470"/>
-              <line x1="666" y1="0" x2="666" y2="470"/>
-              <line x1="833" y1="0" x2="833" y2="470"/>
-              <!-- Faint compass rhumb lines radiating from Atlantic & Indian Ocean -->
-              <line x1="380" y1="295" x2="0" y2="110"/>
-              <line x1="380" y1="295" x2="140" y2="470"/>
-              <line x1="380" y1="295" x2="760" y2="0"/>
-              <line x1="380" y1="295" x2="1000" y2="210"/>
-              <circle cx="380" cy="295" r="145" stroke-dasharray="2 4"/>
-              <circle cx="380" cy="295" r="245"/>
-            </g>
-
-            <!-- Detailed Stylized World Continents -->
-            <g fill="url(#continentParchment)" stroke="#5b4328" stroke-width="0.9" filter="url(#landShadow)">
-              <!-- North America & Arctic Archipelago -->
-              <path d="M55 72 L95 62 L138 55 L178 65 L210 52 L248 64 L276 88 L264 114 L238 124 L256 144 L232 168 L208 184 L194 205 L176 216 L166 232 L154 226 L142 204 L124 184 L112 152 L106 118 L86 98 L54 92 Z"/>
-              <!-- Canadian Arctic Islands -->
-              <path d="M185 38 L215 32 L235 44 L205 50 Z"/>
-              <path d="M242 36 L278 28 L294 45 L260 52 Z"/>
-              <!-- Greenland -->
-              <path d="M304 26 L368 18 L398 34 L382 68 L346 88 L322 76 L312 52 Z"/>
-              <!-- Central America & Caribbean -->
-              <path d="M176 216 L192 228 L208 242 L202 248 L184 234 Z"/>
-              <path d="M214 214 L236 216 L242 222 L220 222 Z"/>
-              <!-- South America -->
-              <path d="M212 246 L246 242 L284 264 L314 294 L304 334 L282 368 L262 398 L248 432 L236 436 L228 402 L222 356 L210 312 L204 274 Z"/>
-              <!-- UK & Ireland -->
-              <path d="M442 104 L454 98 L458 114 L444 118 Z"/>
-              <path d="M432 110 L439 108 L439 116 L432 116 Z"/>
-              <!-- Scandinavia -->
-              <path d="M476 78 L508 52 L542 48 L554 66 L532 88 L508 94 L492 88 Z"/>
-              <!-- Continental Europe -->
-              <path d="M446 136 L474 116 L512 108 L552 104 L574 124 L562 146 L534 152 L514 146 L496 158 L478 148 L454 154 L442 146 Z"/>
-              <!-- Africa -->
-              <path d="M442 168 L484 162 L526 172 L556 184 L574 216 L592 224 L578 256 L558 294 L544 336 L522 362 L498 356 L486 318 L482 276 L456 254 L434 234 L428 198 Z"/>
-              <!-- Madagascar -->
-              <path d="M586 306 L596 302 L594 334 L582 336 Z"/>
-              <!-- Arabian Peninsula -->
-              <path d="M558 176 L596 174 L616 198 L596 222 L568 214 Z"/>
-              <!-- Russia & Northern Asia -->
-              <path d="M554 66 L618 48 L698 44 L784 52 L866 64 L918 78 L894 102 L856 106 L836 132 L814 154 L786 146 L764 166 L732 178 L696 174 L658 186 L622 174 L584 164 L566 136 Z"/>
-              <!-- India & South Asia -->
-              <path d="M648 184 L684 186 L696 212 L674 248 L658 244 L644 208 Z"/>
-              <!-- SE Asia -->
-              <path d="M708 188 L742 192 L754 224 L736 248 L722 234 L714 212 Z"/>
-              <!-- Maritime SE Asia (Sumatra, Java, Borneo, Philippines) -->
-              <path d="M716 254 L738 268 L732 276 L710 262 Z"/>
-              <path d="M748 252 L772 248 L774 268 L750 270 Z"/>
-              <path d="M786 222 L798 222 L802 246 L788 246 Z"/>
-              <path d="M792 268 L826 272 L826 284 L792 280 Z"/>
-              <!-- Japan -->
-              <path d="M844 134 L858 124 L862 146 L846 158 Z"/>
-              <!-- Australia -->
-              <path d="M768 308 L818 298 L858 314 L866 348 L844 378 L802 374 L772 356 L762 332 Z"/>
-              <!-- New Zealand -->
-              <path d="M894 374 L908 366 L912 384 L896 392 Z"/>
-            </g>
-
-            <!-- Interior Cartographic River/Border Etching -->
-            <g stroke="rgba(68, 48, 28, 0.45)" stroke-width="0.65" fill="none">
-              <path d="M126 112 Q158 134 186 158 M168 118 L174 176 M246 276 Q268 310 256 364 M478 132 L538 128 M496 196 Q518 242 512 318 M612 96 Q684 114 768 104 M678 138 Q728 148 784 132"/>
-            </g>
-
-            <!-- Glowing Crimson Network Arcs -->
-            <g fill="none" stroke="#c82634" stroke-width="1.25" opacity="0.88">
-              <!-- West NA to Europe -->
-              <path d="M138 148 Q312 68 492 134"/>
-              <!-- West NA to East Asia -->
-              <path d="M138 148 Q465 34 748 124" stroke-opacity="0.72"/>
-              <!-- West NA to South America -->
-              <path d="M138 148 Q186 226 266 286"/>
-              <!-- South America North to South -->
-              <path d="M266 286 Q248 340 236 392"/>
-              <!-- South America to South Atlantic Relay -->
-              <path d="M266 286 Q328 296 382 292"/>
-              <!-- South Atlantic Relay to Europe -->
-              <path d="M382 292 Q434 206 492 134"/>
-              <!-- South Atlantic Relay to East Asia -->
-              <path d="M382 292 Q574 224 748 124"/>
-              <!-- Europe to East Asia -->
-              <path d="M492 134 Q620 96 748 124"/>
-              <!-- East Asia to SE Asia / Australia -->
-              <path d="M748 124 Q798 228 824 336" stroke-opacity="0.65"/>
-            </g>
-
-            <!-- Active Tactical Beacons (matching exact image placements) -->
-            <!-- 1. West Coast North America (Major Beacon) -->
-            <g transform="translate(138, 148)">
-              <circle r="24" fill="url(#beaconHalo)"/>
-              <circle r="11" fill="none" stroke="#ff5c66" stroke-width="1.2" opacity="0.85"/>
-              <circle r="5.5" fill="#d41d2b" stroke="#ffd8c8" stroke-width="1.4"/>
-              <circle r="2" fill="#ffffff"/>
-            </g>
-
-            <!-- 2. East Asia / Siberia-Mongolia Hub (Major Beacon) -->
-            <g transform="translate(748, 124)">
-              <circle r="26" fill="url(#beaconHalo)"/>
-              <circle r="12" fill="none" stroke="#ff5c66" stroke-width="1.2" opacity="0.85"/>
-              <circle r="6" fill="#d41d2b" stroke="#ffd8c8" stroke-width="1.5"/>
-              <circle r="2.2" fill="#ffffff"/>
-            </g>
-
-            <!-- 3. South America East Node -->
-            <g transform="translate(266, 286)">
-              <circle r="15" fill="url(#beaconHalo)"/>
-              <circle r="7.5" fill="none" stroke="#ff5c66" stroke-width="1" opacity="0.8"/>
-              <circle r="4" fill="#d41d2b" stroke="#ffd8c8" stroke-width="1.2"/>
-              <circle r="1.5" fill="#ffffff"/>
-            </g>
-
-            <!-- 4. South America South Node -->
-            <g transform="translate(236, 392)">
-              <circle r="12" fill="url(#beaconHalo)"/>
-              <circle r="3.5" fill="#d41d2b" stroke="#ffd8c8" stroke-width="1.1"/>
-              <circle r="1.3" fill="#ffffff"/>
-            </g>
-
-            <!-- 5. South Atlantic Relay Node -->
-            <g transform="translate(382, 292)">
-              <circle r="17" fill="url(#beaconHalo)"/>
-              <circle r="8.5" fill="none" stroke="#ff5c66" stroke-width="1" opacity="0.75"/>
-              <circle r="4.2" fill="#d41d2b" stroke="#ffd8c8" stroke-width="1.2"/>
-              <circle r="1.5" fill="#ffffff"/>
-            </g>
-
-            <!-- 6. Central Europe Node -->
-            <g transform="translate(492, 134)">
-              <circle r="12" fill="url(#beaconHalo)"/>
-              <circle r="3.5" fill="#d41d2b" stroke="#ffd8c8" stroke-width="1.1"/>
-              <circle r="1.3" fill="#ffffff"/>
-            </g>
-          </svg>
-
-          <!-- Ornate Golden Compass Rose (Bottom Left of Map) -->
-          <svg class="atlas-compass" viewBox="0 0 100 100" fill="none">
-            <circle cx="50" cy="50" r="34" stroke="#c7a265" stroke-width="1.1" opacity="0.85"/>
-            <circle cx="50" cy="50" r="29" stroke="#8a6c40" stroke-width="0.8" stroke-dasharray="2 2"/>
-            <!-- Diagonal minor points -->
-            <polygon points="50,50 28,28 45,50" fill="#8a6c40"/>
-            <polygon points="50,50 28,28 50,45" fill="#d8b97e"/>
-            <polygon points="50,50 72,28 55,50" fill="#d8b97e"/>
-            <polygon points="50,50 72,28 50,45" fill="#8a6c40"/>
-            <polygon points="50,50 72,72 55,50" fill="#8a6c40"/>
-            <polygon points="50,50 72,72 50,55" fill="#d8b97e"/>
-            <polygon points="50,50 28,72 45,50" fill="#d8b97e"/>
-            <polygon points="50,50 28,72 50,55" fill="#8a6c40"/>
-            <!-- Cardinal major points -->
-            <polygon points="50,6 55,45 50,50" fill="#e6c68a"/>
-            <polygon points="50,6 45,45 50,50" fill="#9d773d"/>
-            <polygon points="50,94 55,55 50,50" fill="#9d773d"/>
-            <polygon points="50,94 45,55 50,50" fill="#e6c68a"/>
-            <polygon points="6,50 45,45 50,50" fill="#e6c68a"/>
-            <polygon points="6,50 45,55 50,50" fill="#9d773d"/>
-            <polygon points="94,50 55,45 50,50" fill="#9d773d"/>
-            <polygon points="94,50 55,55 50,50" fill="#e6c68a"/>
-            <circle cx="50" cy="50" r="3.5" fill="#1a120d" stroke="#e6c68a" stroke-width="1.2"/>
-          </svg>
-
-          <!-- Zoom / Target Controls (Bottom Right of Map) -->
-          <div class="atlas-controls">
-            <button class="atlas-ctrl-btn" id="zoomInBtn" title="Zoom In">+</button>
-            <button class="atlas-ctrl-btn" id="zoomOutBtn" title="Zoom Out">−</button>
-            <button class="atlas-ctrl-btn" id="resetMapBtn" title="Center Atlas">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <circle cx="12" cy="12" r="6"/>
-                <circle cx="12" cy="12" r="1.8" fill="currentColor"/>
-                <path d="M12 2v4m0 12v4M2 12h4m12 0h4"/>
-              </svg>
-            </button>
-          </div>
+        <div class="atlas-viewport atlas-3d-viewport">
+          <iframe
+            class="atlas-3d-embed"
+            src="/atlas-3d.html"
+            title="TRAMPILLERA GLOBAL ATLAS — Interactive 3D world map"
+            loading="eager"
+            allow="fullscreen"
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+        </div>
         </div>
       </section>
 
