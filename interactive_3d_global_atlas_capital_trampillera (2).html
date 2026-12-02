@@ -1,0 +1,1749 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#17110d">
+<title>GLOBAL ATLAS 3D — CAPITAL | TRAMPILLERA</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap');
+
+:root {
+  --bg-obsidian: #130e0b;
+  --bg-mahogany: #241912;
+  --parchment-light: #e5d4b7;
+  --parchment-mid: #cdb691;
+  --ink-dark: #1d150f;
+  --ink-mid: #433225;
+  --gold-bright: #e8c98e;
+  --gold-main: #c7a265;
+  --gold-dim: #8a6c40;
+  --crimson-bright: #b8212e;
+  --crimson-main: #7c141d;
+  --crimson-dark: #4b090f;
+  --emerald-ok: #2e8b46;
+  --amber-warn: #b57c1c;
+  --sapphire-info: #25589e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  background:
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(92, 64, 40, 0.35), transparent 65%),
+    linear-gradient(180deg, #1a120d 0%, #110c09 100%);
+  color: var(--parchment-light);
+  font-family: "Source Serif 4", Georgia, serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-x: hidden;
+}
+
+/* Main 3D Atlas Frame */
+.atlas-3d-module {
+  width: 100%;
+  max-width: 1180px;
+  height: min(760px, 92vh);
+  min-height: 540px;
+  position: relative;
+  border-radius: 6px;
+  background: #16100c;
+  border: 1.5px solid #a18359;
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.85),
+    inset 0 0 0 2px #2a1e15,
+    inset 0 0 0 3px rgba(201, 162, 101, 0.32);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Top Bar matching cartographic imperial header */
+.atlas-topbar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: linear-gradient(180deg, #2e2219 0%, #1c140e 100%);
+  border-bottom: 1px solid #785d3d;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+}
+
+.atlas-title-group {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: clamp(14px, 1.5vw, 18px);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: #f4e5c9;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+.atlas-title-group svg {
+  width: 22px;
+  height: 22px;
+  color: var(--gold-bright);
+  flex-shrink: 0;
+}
+
+.atlas-layer-tag {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: rgba(199, 162, 101, 0.14);
+  border: 1px solid rgba(199, 162, 101, 0.38);
+  color: var(--gold-bright);
+}
+
+.atlas-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 14px;
+  color: #e6d6b8;
+}
+
+.layer-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.layer-tab-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  padding: 4px 9px;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 13.5px;
+  color: #d6c3a3;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.layer-tab-btn:hover {
+  color: #fff4de;
+  background: rgba(199, 162, 101, 0.12);
+}
+
+.layer-tab-btn.active {
+  color: var(--gold-bright);
+  border-color: rgba(230, 198, 138, 0.45);
+  background: rgba(124, 20, 29, 0.35);
+  font-weight: 600;
+}
+
+.world-mode-group {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(199, 162, 101, 0.35);
+  border-radius: 3px;
+  background: rgba(18, 12, 8, 0.65);
+  overflow: hidden;
+}
+
+.world-mode-btn {
+  border: none;
+  background: transparent;
+  color: #cbb692;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10.5px;
+  padding: 4px 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.world-mode-btn:hover {
+  color: #fff3dc;
+  background: rgba(199, 162, 101, 0.14);
+}
+
+.world-mode-btn.active {
+  background: linear-gradient(180deg, #8e1822 0%, #5e0d14 100%);
+  color: #f9edd6;
+  font-weight: 600;
+}
+
+.connectors-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(230, 198, 138, 0.45);
+  border-radius: 3px;
+  background: linear-gradient(180deg, #3a291c 0%, #22170f 100%);
+  color: var(--gold-bright);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: filter 0.15s ease, background 0.15s ease;
+}
+
+.connectors-toggle-btn:hover,
+.connectors-toggle-btn.open {
+  filter: brightness(1.14);
+  background: linear-gradient(180deg, #6e131b 0%, #45090e 100%);
+  color: #fff5e2;
+}
+
+.connector-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #38d960;
+  box-shadow: 0 0 6px rgba(56, 217, 96, 0.85);
+}
+
+.layer-sep {
+  color: #8a6c40;
+  user-select: none;
+}
+
+.atlas-arrow-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(226, 188, 130, 0.55);
+  background: linear-gradient(180deg, #9b1c26 0%, #630d14 100%);
+  color: #f9edd6;
+  font-size: 14px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.atlas-arrow-btn:hover {
+  transform: scale(1.06);
+  filter: brightness(1.15);
+}
+
+/* 3D Viewport */
+.atlas-stage {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(ellipse 70% 65% at 50% 50%, #2f2117 0%, #19110c 68%, #0d0906 100%);
+  cursor: grab;
+  touch-action: none;
+}
+
+.atlas-stage:active {
+  cursor: grabbing;
+}
+
+#threeCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Floating Node / Process Telemetry HUD Card */
+.telemetry-hud {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 8;
+  width: min(335px, calc(100% - 28px));
+  border-radius: 5px;
+  color: var(--ink-dark);
+  background:
+    radial-gradient(ellipse at 12% 10%, rgba(255, 250, 238, 0.62), transparent 50%),
+    radial-gradient(ellipse at 90% 90%, rgba(133, 102, 65, 0.35), transparent 55%),
+    linear-gradient(160deg, #e7d7bb 0%, #d4be9a 58%, #bfa57d 100%);
+  border: 1px solid #9c825e;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(255, 252, 242, 0.7),
+    inset 0 0 16px rgba(92, 66, 36, 0.25);
+  padding: 11px 13px;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.telemetry-hud::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(112, 85, 52, 0.32);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.hud-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(94, 71, 44, 0.35);
+}
+
+.hud-title {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-dark);
+}
+
+.hud-status-pill {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: rgba(124, 20, 29, 0.14);
+  border: 1px solid rgba(124, 20, 29, 0.35);
+  color: var(--crimson-main);
+}
+
+.hud-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px 10px;
+  margin-bottom: 8px;
+}
+
+.hud-metric {
+  background: rgba(255, 249, 236, 0.36);
+  border: 1px solid rgba(112, 85, 52, 0.22);
+  border-radius: 3px;
+  padding: 5px 7px;
+}
+
+.hud-metric-label {
+  font-size: 10.5px;
+  color: var(--ink-mid);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.hud-metric-val {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-dark);
+  margin-top: 1px;
+}
+
+.hud-process-box {
+  background: rgba(34, 23, 15, 0.08);
+  border-left: 2.5px solid var(--crimson-main);
+  padding: 6px 8px;
+  border-radius: 0 3px 3px 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--ink-mid);
+}
+
+.hud-process-box strong {
+  color: var(--ink-dark);
+  font-weight: 700;
+}
+
+.hud-node-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.hud-node-chip {
+  border: 1px solid rgba(94, 71, 44, 0.45);
+  background: rgba(255, 248, 234, 0.45);
+  color: var(--ink-dark);
+  border-radius: 3px;
+  padding: 2px 7px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.hud-node-chip:hover,
+.hud-node-chip.active {
+  background: linear-gradient(180deg, #8e1822 0%, #5e0d14 100%);
+  color: #f9edd6;
+  border-color: #7c141d;
+}
+
+.hud-analytical-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid rgba(94, 71, 44, 0.25);
+}
+
+.analytic-layer-btn {
+  border: 1px solid rgba(94, 71, 44, 0.35);
+  background: rgba(255, 249, 236, 0.35);
+  color: var(--ink-dark);
+  border-radius: 3px;
+  padding: 3px 4px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9.5px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.analytic-layer-btn:hover,
+.analytic-layer-btn.active {
+  background: #231812;
+  color: var(--gold-bright);
+  border-color: #231812;
+}
+
+.hud-lod-badge {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  color: var(--ink-mid);
+}
+
+/* Docked Connectors & Stubs Drawer (Right Side) */
+.connectors-drawer {
+  position: absolute;
+  top: 14px;
+  right: 58px;
+  z-index: 9;
+  width: min(370px, calc(100% - 84px));
+  max-height: calc(100% - 28px);
+  overflow-y: auto;
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: 5px;
+  color: var(--ink-dark);
+  background:
+    radial-gradient(ellipse at 15% 8%, rgba(255, 250, 238, 0.65), transparent 48%),
+    radial-gradient(ellipse at 88% 92%, rgba(133, 102, 65, 0.36), transparent 55%),
+    linear-gradient(160deg, #e7d7bb 0%, #d4be9a 58%, #bfa57d 100%);
+  border: 1px solid #9c825e;
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 252, 242, 0.7),
+    inset 0 0 16px rgba(92, 66, 36, 0.25);
+  padding: 12px 13px;
+}
+
+.connectors-drawer.open {
+  display: flex;
+}
+
+.connectors-drawer::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(112, 85, 52, 0.32);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.drawer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(94, 71, 44, 0.35);
+}
+
+.drawer-title {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-dark);
+}
+
+.drawer-close-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-dark);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.drawer-close-btn:hover {
+  background: rgba(124, 20, 29, 0.14);
+}
+
+.stub-card {
+  background: rgba(255, 250, 238, 0.42);
+  border: 1px solid rgba(112, 85, 52, 0.32);
+  border-radius: 4px;
+  padding: 9px 10px;
+}
+
+.stub-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.stub-name {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--ink-dark);
+}
+
+.stub-state {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9.5px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+.stub-state.connected {
+  background: rgba(46, 139, 70, 0.16);
+  color: var(--emerald-ok);
+  border: 1px solid rgba(46, 139, 70, 0.38);
+}
+
+.stub-state.paused {
+  background: rgba(181, 124, 28, 0.16);
+  color: var(--amber-warn);
+  border: 1px solid rgba(181, 124, 28, 0.38);
+}
+
+.stub-endpoint-row {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+
+.stub-input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid rgba(94, 71, 44, 0.45);
+  background: rgba(255, 253, 248, 0.78);
+  color: var(--ink-dark);
+  border-radius: 3px;
+  padding: 4px 6px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+}
+
+.stub-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+
+.stub-btn {
+  border: 1px solid rgba(94, 71, 44, 0.48);
+  background: rgba(244, 232, 208, 0.75);
+  color: var(--ink-dark);
+  border-radius: 3px;
+  padding: 3px 7px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.stub-btn:hover {
+  background: rgba(226, 206, 169, 0.95);
+}
+
+.stub-btn.crimson {
+  background: linear-gradient(180deg, #8e1822 0%, #5e0d14 100%);
+  color: #f9edd6;
+  border-color: #6b1118;
+}
+
+.stub-btn.crimson:hover {
+  filter: brightness(1.12);
+}
+
+.stub-log {
+  max-height: 92px;
+  overflow-y: auto;
+  background: rgba(24, 17, 12, 0.9);
+  color: #ead8b7;
+  border: 1px solid rgba(94, 71, 44, 0.55);
+  border-radius: 3px;
+  padding: 5px 7px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9.5px;
+  line-height: 1.38;
+}
+
+.stub-log-line {
+  padding: 2px 0;
+  border-bottom: 1px solid rgba(199, 162, 101, 0.12);
+}
+
+.stub-log-line:last-child {
+  border-bottom: none;
+}
+
+.stub-log-ts {
+  color: var(--gold-bright);
+}
+
+/* Golden Compass Rose (Bottom Left) */
+.compass-rose-3d {
+  position: absolute;
+  left: 20px;
+  bottom: 18px;
+  width: 78px;
+  height: 78px;
+  z-index: 8;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.9));
+  transition: transform 0.12s linear;
+}
+
+/* Zoom / Tilt / Reset Controls (Bottom Right) */
+.atlas-3d-controls {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ctrl-3d-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #2f2218 0%, #19110c 100%);
+  border: 1px solid #94754b;
+  color: #ebd8b7;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 17px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.8);
+  transition: background 0.15s, color 0.15s, transform 0.12s;
+}
+
+.ctrl-3d-btn:hover {
+  background: #423022;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.ctrl-3d-btn:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 720px) {
+  .atlas-topbar {
+    flex-wrap: wrap;
+  }
+  .telemetry-hud {
+    top: auto;
+    bottom: 104px;
+    left: 12px;
+    width: calc(100% - 24px);
+    padding: 9px 11px;
+  }
+  .compass-rose-3d {
+    width: 58px;
+    height: 58px;
+    left: 12px;
+    bottom: 14px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="atlas-3d-module" id="atlas3dModule">
+  <!-- Top Cartographic Bar -->
+  <header class="atlas-topbar">
+    <div class="atlas-title-group">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5"/>
+        <ellipse cx="12" cy="12" rx="5.5" ry="9.5"/>
+        <ellipse cx="12" cy="12" rx="2.2" ry="9.5"/>
+        <path d="M2.5 12h19"/>
+        <path d="M4.5 7.5c2.2 1 4.8 1.5 7.5 1.5s5.3-.5 7.5-1.5"/>
+        <path d="M4.5 16.5c2.2-1 4.8-1.5 7.5-1.5s5.3.5 7.5 1.5"/>
+      </svg>
+      <span>GLOBAL ATLAS</span>
+      <span class="atlas-layer-tag" id="layerBadge">3D · TERRA</span>
+    </div>
+
+    <div class="atlas-nav-right">
+      <div class="world-mode-group" role="group" aria-label="World Mode Switcher">
+        <button type="button" class="world-mode-btn active" data-world-mode="Hybrid">Hybrid</button>
+        <button type="button" class="world-mode-btn" data-world-mode="Real Geo">Real Geo</button>
+        <button type="button" class="world-mode-btn" data-world-mode="Tactical">Tactical</button>
+      </div>
+
+      <div class="layer-tabs" role="tablist" aria-label="Atlas Dimension Layer">
+        <button type="button" class="layer-tab-btn active" data-layer="Terra">Terra</button>
+        <span class="layer-sep">·</span>
+        <button type="button" class="layer-tab-btn" data-layer="Systems">Systems</button>
+        <span class="layer-sep">·</span>
+        <button type="button" class="layer-tab-btn" data-layer="Multiverse">Multiverse</button>
+      </div>
+
+      <button type="button" class="connectors-toggle-btn" id="connectorsToggleBtn" aria-expanded="false" aria-controls="connectorsDrawer">
+        <span class="connector-led" id="connectorLed"></span>
+        <span>CONNECTORS</span>
+      </button>
+
+      <button type="button" class="atlas-arrow-btn" id="cycleProcessBtn" title="Cycle Active Process / Focus Next Node" aria-label="Next Process">→</button>
+    </div>
+  </header>
+
+  <!-- Interactive 3D Canvas & Overlays -->
+  <main class="atlas-stage" id="atlasStage">
+    <canvas id="threeCanvas"></canvas>
+
+    <!-- Selected Node & Live Process Telemetry HUD -->
+    <aside class="telemetry-hud" id="telemetryHud" aria-live="polite">
+      <div class="hud-header">
+        <span class="hud-title" id="hudNodeName">WESTERN FEDERATION HUB</span>
+        <span class="hud-status-pill" id="hudNodeCode">TRP-NA-01 · LIVE</span>
+      </div>
+      <div class="hud-grid">
+        <div class="hud-metric">
+          <div class="hud-metric-label">Capital Flow</div>
+          <div class="hud-metric-val" id="hudFlow">$842.6B / yr</div>
+        </div>
+        <div class="hud-metric">
+          <div class="hud-metric-label">Net Yield</div>
+          <div class="hud-metric-val" id="hudYield">+4.18%</div>
+        </div>
+        <div class="hud-metric">
+          <div class="hud-metric-label">Energy Grid</div>
+          <div class="hud-metric-val" id="hudEnergy">1,024.17 TW</div>
+        </div>
+        <div class="hud-metric">
+          <div class="hud-metric-label">Registry Status</div>
+          <div class="hud-metric-val" id="hudStatus">VERIFIED</div>
+        </div>
+      </div>
+      <div class="hud-process-box" id="hudProcessText">
+        <strong>Active Process:</strong> Trans-Atlantic Capital &amp; JARVISER Energy Clearing → Imperial Citadel
+      </div>
+      <div class="hud-node-pills" id="hudNodePills"></div>
+
+      <div class="hud-analytical-bar" role="group" aria-label="Analytical Map Layer">
+        <button type="button" class="analytic-layer-btn active" data-analytic="Geographic">Geographic</button>
+        <button type="button" class="analytic-layer-btn" data-analytic="Political">Political</button>
+        <button type="button" class="analytic-layer-btn" data-analytic="Investments">Investments</button>
+        <button type="button" class="analytic-layer-btn" data-analytic="Resources">Resources</button>
+      </div>
+
+      <div class="hud-lod-badge">
+        <span id="hudWorldSummary">MODE: HYBRID</span>
+        <span id="hudLodTier">LOD: ORBITAL / REGIONAL</span>
+      </div>
+    </aside>
+
+    <!-- Docked Connectors & Stubs Drawer (News Feed Adapter + Orchestrator Bridge Adapter) -->
+    <section class="connectors-drawer" id="connectorsDrawer" aria-label="External Feed & Orchestrator Connector Stubs">
+      <div class="drawer-top">
+        <span class="drawer-title">CONNECTORS &amp; ADAPTER STUBS</span>
+        <button type="button" class="drawer-close-btn" id="closeDrawerBtn" title="Close Drawer">✕</button>
+      </div>
+
+      <!-- 1. News Feed Adapter Stub -->
+      <div class="stub-card">
+        <div class="stub-card-header">
+          <span class="stub-name">NEWS FEED ADAPTER (STUB)</span>
+          <span class="stub-state connected" id="newsStubState">STREAMING</span>
+        </div>
+        <div class="stub-endpoint-row">
+          <input type="text" class="stub-input" id="newsEndpointInput" value="wss://feeds.trampillera.local/v1/atlas-news" aria-label="News Feed Endpoint URL">
+          <button type="button" class="stub-btn" id="newsSaveBtn">Apply</button>
+        </div>
+        <div class="stub-btn-row">
+          <button type="button" class="stub-btn" id="newsToggleBtn">Pause Poll</button>
+          <button type="button" class="stub-btn crimson" id="newsPushEventBtn">Push Market / News Event</button>
+        </div>
+        <div class="stub-log" id="newsLog" aria-live="polite"></div>
+      </div>
+
+      <!-- 2. Orchestrator Bridge Adapter Stub -->
+      <div class="stub-card">
+        <div class="stub-card-header">
+          <span class="stub-name">ORCHESTRATOR BRIDGE (STUB)</span>
+          <span class="stub-state connected" id="orchStubState">SYNCED</span>
+        </div>
+        <div class="stub-endpoint-row">
+          <input type="text" class="stub-input" id="orchEndpointInput" value="https://orchestrator.trampillera.local/api/v1/dispatch" aria-label="Orchestrator Endpoint URL">
+          <button type="button" class="stub-btn" id="orchSaveBtn">Apply</button>
+        </div>
+        <div class="stub-btn-row">
+          <button type="button" class="stub-btn" id="orchHeartbeatBtn">Ping Sync</button>
+          <button type="button" class="stub-btn crimson" id="orchDispatchBtn">Dispatch Workflow Tick</button>
+        </div>
+        <div class="stub-log" id="orchLog" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Golden Compass Rose (Bottom Left) -->
+    <svg class="compass-rose-3d" id="compassRose" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <circle cx="50" cy="50" r="35" stroke="#c7a265" stroke-width="1.2" opacity="0.88"/>
+      <circle cx="50" cy="50" r="30" stroke="#8a6c40" stroke-width="0.85" stroke-dasharray="2 2"/>
+      <polygon points="50,50 28,28 45,50" fill="#8a6c40"/>
+      <polygon points="50,50 28,28 50,45" fill="#d8b97e"/>
+      <polygon points="50,50 72,28 55,50" fill="#d8b97e"/>
+      <polygon points="50,50 72,28 50,45" fill="#8a6c40"/>
+      <polygon points="50,50 72,72 55,50" fill="#8a6c40"/>
+      <polygon points="50,50 72,72 50,55" fill="#d8b97e"/>
+      <polygon points="50,50 28,72 45,50" fill="#d8b97e"/>
+      <polygon points="50,50 28,72 50,55" fill="#8a6c40"/>
+      <polygon points="50,6 55,45 50,50" fill="#e8c98e"/>
+      <polygon points="50,6 45,45 50,50" fill="#9d773d"/>
+      <polygon points="50,94 55,55 50,50" fill="#9d773d"/>
+      <polygon points="50,94 45,55 50,50" fill="#e8c98e"/>
+      <polygon points="6,50 45,45 50,50" fill="#e8c98e"/>
+      <polygon points="6,50 45,55 50,50" fill="#9d773d"/>
+      <polygon points="94,50 55,45 50,50" fill="#9d773d"/>
+      <polygon points="94,50 55,55 50,50" fill="#e8c98e"/>
+      <circle cx="50" cy="50" r="3.8" fill="#1a120d" stroke="#e8c98e" stroke-width="1.3"/>
+    </svg>
+
+    <!-- Zoom / Center Controls (Bottom Right) -->
+    <div class="atlas-3d-controls">
+      <button type="button" class="ctrl-3d-btn" id="zoomIn3d" title="Zoom In">+</button>
+      <button type="button" class="ctrl-3d-btn" id="zoomOut3d" title="Zoom Out">−</button>
+      <button type="button" class="ctrl-3d-btn" id="reset3d" title="Reset 3D Camera &amp; Tilt">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="6"/>
+          <circle cx="12" cy="12" r="1.8" fill="currentColor"/>
+          <path d="M12 2v4m0 12v4M2 12h4m12 0h4"/>
+        </svg>
+      </button>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  const stage = document.getElementById('atlasStage');
+  const canvas = document.getElementById('threeCanvas');
+  const compassEl = document.getElementById('compassRose');
+  const layerBadge = document.getElementById('layerBadge');
+
+  // HUD elements
+  const hudNodeName = document.getElementById('hudNodeName');
+  const hudNodeCode = document.getElementById('hudNodeCode');
+  const hudFlow = document.getElementById('hudFlow');
+  const hudYield = document.getElementById('hudYield');
+  const hudEnergy = document.getElementById('hudEnergy');
+  const hudStatus = document.getElementById('hudStatus');
+  const hudProcessText = document.getElementById('hudProcessText');
+  const hudNodePills = document.getElementById('hudNodePills');
+  const hudWorldSummary = document.getElementById('hudWorldSummary');
+  const hudLodTier = document.getElementById('hudLodTier');
+
+  // World & Analytical state
+  let currentWorldMode = 'Hybrid'; // 'Hybrid' | 'Real Geo' | 'Tactical'
+  let currentAnalyticLayer = 'Geographic'; // 'Geographic' | 'Political' | 'Investments' | 'Resources'
+
+  const ANALYTIC_PROFILES = {
+    Geographic: {
+      landColor: 0xc2a373,
+      landRoughness: 0.64,
+      buildingColor: 0xd4b88a,
+      heightScale: 1.0,
+      accentHex: 0xc82634
+    },
+    Political: {
+      landColor: 0x8e6b4a,
+      landRoughness: 0.55,
+      buildingColor: 0xc75246,
+      heightScale: 1.18,
+      accentHex: 0xe6c68a
+    },
+    Investments: {
+      landColor: 0x6f8563,
+      landRoughness: 0.48,
+      buildingColor: 0xe2b857,
+      heightScale: 1.45,
+      accentHex: 0x45b873
+    },
+    Resources: {
+      landColor: 0x5c768a,
+      landRoughness: 0.52,
+      buildingColor: 0x7cb5d4,
+      heightScale: 1.32,
+      accentHex: 0x56b4e9
+    }
+  };
+
+  // Layer datasets (Terra, Systems, Multiverse)
+  const LAYERS = {
+    Terra: {
+      badge: '3D · TERRA',
+      nodes: [
+        { id: 'TRP-NA-01', name: 'WESTERN FEDERATION HUB', x: -5.4, y: 1.55, z: 0.45, scale: 1.25, flow: '$842.6B / yr', yield: '+4.18%', energy: '1,024.17 TW', status: 'VERIFIED', process: 'Trans-Atlantic Capital & JARVISER Energy Clearing → Imperial Citadel' },
+        { id: 'TRP-EU-06', name: 'IMPERIAL CLEARING CITADEL', x: 0.3, y: 1.75, z: 0.45, scale: 1.0, flow: '$965.3B / yr', yield: '+4.45%', energy: '942.73 TW', status: 'VERIFIED', process: 'Continental Sovereign Ledger & Resource Reserve Settlement' },
+        { id: 'TRP-EA-02', name: 'EURASIAN ENGINE CORE', x: 5.2, y: 1.95, z: 0.45, scale: 1.35, flow: '$1,120.4B / yr', yield: '+5.62%', energy: '1,203.85 TW', status: 'ACTIVE', process: 'Federated Engine Compute & High-Density Resource Dispatch' },
+        { id: 'TRP-SA-03', name: 'AMAZONIAN RESOURCE BASIN', x: -3.2, y: -1.15, z: 0.45, scale: 1.05, flow: '$419.8B / yr', yield: '+3.04%', energy: '757.19 TW', status: 'ACTIVE', process: 'Bio-Resource Extraction & Southern Atlantic Corridor Transfer' },
+        { id: 'TRP-SA-04', name: 'PATAGONIAN OBSERVATORY', x: -3.7, y: -3.15, z: 0.45, scale: 0.9, flow: '$188.2B / yr', yield: '+2.71%', energy: '412.60 TW', status: 'VERIFIED', process: 'Southern Polar Telemetry & Atmospheric Balance Monitoring' },
+        { id: 'TRP-AT-05', name: 'SOUTH ATLANTIC RELAY', x: -1.1, y: -1.25, z: 0.45, scale: 1.1, flow: '$512.0B / yr', yield: '+3.89%', energy: '867.42 TW', status: 'ACTIVE', process: 'Intercontinental Maritime & Quantum Relay Routing Hub' }
+      ],
+      links: [
+        [0, 1, 1.3],
+        [0, 2, 1.8],
+        [0, 3, 1.1],
+        [3, 4, 0.7],
+        [3, 5, 0.9],
+        [5, 1, 1.1],
+        [5, 2, 1.4],
+        [1, 2, 1.2]
+      ]
+    },
+    Systems: {
+      badge: '3D · ORBITAL SYSTEMS',
+      nodes: [
+        { id: 'SYS-L1-01', name: 'SOLAR LAGRANGE FOUNDRY', x: -4.6, y: 1.8, z: 0.7, scale: 1.3, flow: '$1,480.0B / yr', yield: '+6.12%', energy: '4,890.0 TW', status: 'ACTIVE', process: 'Orbital Collector Array → Terra & Lunar Relay Nodes' },
+        { id: 'SYS-LUN-02', name: 'SELENIUM HARVEST CITADEL', x: 0.6, y: 1.4, z: 0.7, scale: 1.15, flow: '$920.5B / yr', yield: '+4.88%', energy: '2,310.4 TW', status: 'VERIFIED', process: 'Helium-3 & Rare Earth Mass-Driver Shipment Stream' },
+        { id: 'SYS-MARS-03', name: 'ARES TERRAFORMING BASIN', x: 4.8, y: -0.6, z: 0.7, scale: 1.25, flow: '$760.2B / yr', yield: '+3.95%', energy: '1,940.8 TW', status: 'ACTIVE', process: 'Closed-Loop Biosphere & Resource Equilibrium Cycle' },
+        { id: 'SYS-BELT-04', name: 'VESTA MINING RING', x: 2.2, y: 2.2, z: 0.7, scale: 1.0, flow: '$645.9B / yr', yield: '+5.20%', energy: '1,520.0 TW', status: 'VERIFIED', process: 'Heavy Alloy Refining & Deep-System Freight Dispatch' },
+        { id: 'SYS-JOV-05', name: 'EUROPA CRYO RELAY', x: -2.4, y: -2.0, z: 0.7, scale: 1.05, flow: '$530.1B / yr', yield: '+3.44%', energy: '1,180.5 TW', status: 'PENDING', process: 'Deep-Space Beacon Calibration & Harmonic Sync' }
+      ],
+      links: [
+        [0, 1, 1.5],
+        [1, 3, 1.2],
+        [3, 2, 1.3],
+        [0, 4, 1.0],
+        [1, 2, 1.1]
+      ]
+    },
+    Multiverse: {
+      badge: '3D · MULTIVERSE',
+      nodes: [
+        { id: 'MV-001-A', name: 'PRIME CITADEL NEXUS', x: -4.2, y: 1.3, z: 0.85, scale: 1.35, flow: '∞ VERIFIED', yield: '+7.40%', energy: '9,420.0 TW', status: 'VERIFIED', process: 'Cross-Realm Passport & Sovereign Treaty Verification' },
+        { id: 'MV-004-B', name: 'AETHERIC CHRONO GATE', x: 0.4, y: 1.9, z: 0.85, scale: 1.2, flow: '$2,310.0B / eq', yield: '+6.05%', energy: '7,150.2 TW', status: 'ACTIVE', process: 'Temporal Module Harmonic Stabilization & Audit' },
+        { id: 'MV-009-C', name: 'NEOCUBE HARMONIC CORE', x: 4.9, y: 0.9, z: 0.85, scale: 1.3, flow: '$1,890.4B / eq', yield: '+5.84%', energy: '6,310.8 TW', status: 'VERIFIED', process: 'Federated Engine State Mirroring Across Realms' },
+        { id: 'MV-012-D', name: 'OBSIDIAN RIFT ANCHOR', x: -1.8, y: -2.1, z: 0.85, scale: 1.0, flow: '$940.0B / eq', yield: '+3.18%', energy: '3,400.0 TW', status: 'PENDING', process: 'Gateway Containment & Resonance Dampening Protocol' }
+      ],
+      links: [
+        [0, 1, 1.7],
+        [1, 2, 1.6],
+        [0, 3, 1.2],
+        [2, 3, 1.1]
+      ]
+    }
+  };
+
+  let currentLayerKey = 'Terra';
+  let selectedNodeIndex = 0;
+
+  // Three.js Setup
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, stage.clientWidth / stage.clientHeight, 0.1, 100);
+  const DEFAULT_CAM = { x: 0, y: -1.6, z: 13.6 };
+  camera.position.set(DEFAULT_CAM.x, DEFAULT_CAM.y, DEFAULT_CAM.z);
+  camera.lookAt(0, -0.2, 0);
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: true,
+    alpha: true,
+    powerPreference: 'high-performance'
+  });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(stage.clientWidth, stage.clientHeight);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  // Lighting: Warm imperial directional light, rim light, and ambient fill
+  const ambientLight = new THREE.AmbientLight(0xd9be93, 0.72);
+  scene.add(ambientLight);
+
+  const keyLight = new THREE.DirectionalLight(0xfff0d2, 1.35);
+  keyLight.position.set(-5, 9, 12);
+  keyLight.castShadow = true;
+  scene.add(keyLight);
+
+  const rimLight = new THREE.DirectionalLight(0xc86442, 0.55);
+  rimLight.position.set(8, -6, 7);
+  scene.add(rimLight);
+
+  // Root interactive 3D atlas assembly
+  const atlasGroup = new THREE.Group();
+  scene.add(atlasGroup);
+
+  // 1. Ocean & Cartographic Board Base
+  const boardGeo = new THREE.PlaneGeometry(21.5, 10.6);
+  const boardMat = new THREE.MeshStandardMaterial({
+    color: 0x1b120c,
+    roughness: 0.78,
+    metalness: 0.15
+  });
+  const boardMesh = new THREE.Mesh(boardGeo, boardMat);
+  boardMesh.receiveShadow = true;
+  atlasGroup.add(boardMesh);
+
+  // Subtle brass frame border around map plane
+  const frameEdges = new THREE.EdgesGeometry(new THREE.BoxGeometry(21.5, 10.6, 0.16));
+  const frameLine = new THREE.LineSegments(
+    frameEdges,
+    new THREE.LineBasicMaterial({ color: 0x8f7146, transparent: true, opacity: 0.65 })
+  );
+  frameLine.position.z = 0.04;
+  atlasGroup.add(frameLine);
+
+  // Cartographic Grid & Rhumb Circles
+  const gridGroup = new THREE.Group();
+  gridGroup.position.z = 0.03;
+  atlasGroup.add(gridGroup);
+
+  const gridLineMat = new THREE.LineBasicMaterial({
+    color: 0xc7a265,
+    transparent: true,
+    opacity: 0.14
+  });
+
+  for (let y = -4.2; y <= 4.2; y += 2.1) {
+    const pts = [new THREE.Vector3(-10.5, y, 0), new THREE.Vector3(10.5, y, 0)];
+    gridGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), gridLineMat));
+  }
+  for (let x = -8.4; x <= 8.4; x += 2.8) {
+    const pts = [new THREE.Vector3(x, -5.1, 0), new THREE.Vector3(x, 5.1, 0)];
+    gridGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), gridLineMat));
+  }
+
+  // Rhumb circle & diagonal bearing lines
+  [2.6, 4.4].forEach((radius) => {
+    const segs = 64;
+    const cPts = [];
+    for (let i = 0; i <= segs; i++) {
+      const a = (i / segs) * Math.PI * 2;
+      cPts.push(new THREE.Vector3(-1.4 + Math.cos(a) * radius, -0.6 + Math.sin(a) * radius * 0.75, 0));
+    }
+    gridGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(cPts), gridLineMat));
+  });
+
+  // 2. Extruded 3D Continents (Terra layer)
+  const terraContinentsGroup = new THREE.Group();
+  atlasGroup.add(terraContinentsGroup);
+
+  const continentPolygons = [
+    // North America
+    [[-9.2, 2.2], [-7.5, 2.6], [-5.6, 2.5], [-4.2, 1.9], [-4.6, 1.1], [-5.2, 0.4], [-6.5, -0.5], [-7.4, -0.2], [-8.4, 1.0]],
+    // Greenland
+    [[-3.6, 3.6], [-2.0, 3.8], [-1.6, 2.7], [-2.9, 2.2]],
+    // South America
+    [[-6.4, -0.7], [-4.8, -0.8], [-3.1, -1.6], [-3.5, -3.1], [-4.3, -4.4], [-4.9, -4.2], [-5.6, -2.4]],
+    // Europe & Scandinavia
+    [[-0.9, 2.6], [0.6, 3.1], [1.4, 2.3], [0.9, 1.3], [-0.4, 1.2], [-1.1, 1.8]],
+    // Africa
+    [[-1.1, 0.9], [0.8, 1.0], [2.1, 0.1], [1.6, -2.2], [0.5, -3.4], [-0.4, -2.6], [-0.8, -0.7]],
+    // Eurasia / Asia
+    [[1.4, 2.4], [3.6, 3.1], [6.8, 2.9], [8.8, 2.2], [7.9, 1.1], [5.8, 0.6], [4.2, 1.0], [2.1, 1.2]],
+    // India & SE Asia
+    [[4.3, 0.6], [5.3, 0.4], [5.0, -0.8], [4.2, -0.3]],
+    [[5.6, 0.4], [6.5, -0.1], [6.2, -1.1], [5.5, -0.5]],
+    // Australia
+    [[6.4, -2.1], [7.9, -1.9], [8.3, -3.1], [6.7, -3.4]]
+  ];
+
+  const landMat = new THREE.MeshStandardMaterial({
+    color: 0xc2a373,
+    roughness: 0.62,
+    metalness: 0.18
+  });
+
+  const geoBoundaryGroup = new THREE.Group();
+  geoBoundaryGroup.position.z = 0.29;
+  atlasGroup.add(geoBoundaryGroup);
+
+  // Real Geo / Hybrid latitude-longitude sector meridians & political zone rings
+  const geoGridMat = new THREE.LineBasicMaterial({
+    color: 0xe6c68a,
+    transparent: true,
+    opacity: 0.22
+  });
+  for (let lon = -9; lon <= 9; lon += 3) {
+    const pts = [new THREE.Vector3(lon, -4.8, 0), new THREE.Vector3(lon, 4.8, 0)];
+    geoBoundaryGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), geoGridMat));
+  }
+  for (let lat = -3.6; lat <= 3.6; lat += 1.8) {
+    const pts = [new THREE.Vector3(-10.2, lat, 0), new THREE.Vector3(10.2, lat, 0)];
+    geoBoundaryGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), geoGridMat));
+  }
+
+  // Procedural districts & extruded buildings (visible at close zoom / LOD tier)
+  const proceduralCityGroup = new THREE.Group();
+  proceduralCityGroup.position.z = 0.28;
+  atlasGroup.add(proceduralCityGroup);
+
+  const buildingMat = new THREE.MeshStandardMaterial({
+    color: 0xd8bc8e,
+    roughness: 0.45,
+    metalness: 0.25
+  });
+
+  const districtPlateMat = new THREE.MeshStandardMaterial({
+    color: 0x2b1e15,
+    roughness: 0.7,
+    metalness: 0.2
+  });
+
+  const buildingEntries = [];
+
+  function buildProceduralDistrictsForLayer(layerKey) {
+    while (proceduralCityGroup.children.length > 0) {
+      proceduralCityGroup.remove(proceduralCityGroup.children[0]);
+    }
+    buildingEntries.length = 0;
+
+    const nodes = LAYERS[layerKey].nodes;
+    const boxGeo = new THREE.BoxGeometry(0.11, 0.11, 1);
+    boxGeo.translate(0, 0, 0.5);
+
+    nodes.forEach((node, nIdx) => {
+      // District pad around each major hub
+      const padGeo = new THREE.CylinderGeometry(1.15, 1.25, 0.05, 24);
+      padGeo.rotateX(Math.PI / 2);
+      const padMesh = new THREE.Mesh(padGeo, districtPlateMat);
+      padMesh.position.set(node.x, node.y, 0.02);
+      proceduralCityGroup.add(padMesh);
+
+      // Deterministic pseudo-random buildings around each hub
+      const count = 18;
+      for (let b = 0; b < count; b++) {
+        const seed = (nIdx + 1) * 97 + (b + 1) * 31;
+        const angle = ((seed % 360) * Math.PI) / 180;
+        const dist = 0.24 + ((seed % 75) / 100) * 0.78;
+        const bx = node.x + Math.cos(angle) * dist;
+        const by = node.y + Math.sin(angle) * dist * 0.85;
+        const baseHeight = 0.12 + ((seed * 13) % 42) / 100;
+
+        const bMesh = new THREE.Mesh(boxGeo, buildingMat);
+        bMesh.position.set(bx, by, 0.04);
+        bMesh.scale.set(
+          0.75 + ((seed % 5) * 0.12),
+          0.75 + (((seed >> 2) % 5) * 0.12),
+          baseHeight
+        );
+        bMesh.castShadow = true;
+        bMesh.receiveShadow = true;
+        proceduralCityGroup.add(bMesh);
+        buildingEntries.push({ mesh: bMesh, baseHeight, nodeIndex: nIdx });
+      }
+    });
+  }
+
+  continentPolygons.forEach((poly) => {
+    const shape = new THREE.Shape();
+    poly.forEach(([px, py], idx) => {
+      if (idx === 0) shape.moveTo(px, py);
+      else shape.lineTo(px, py);
+    });
+    shape.closePath();
+
+    const geo = new THREE.ExtrudeGeometry(shape, {
+      depth: 0.24,
+      bevelEnabled: true,
+      bevelThickness: 0.04,
+      bevelSize: 0.04,
+      bevelSegments: 2
+    });
+    const mesh = new THREE.Mesh(geo, landMat);
+    mesh.position.z = 0.04;
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    terraContinentsGroup.add(mesh);
+  });
+
+  // Secondary layer visual accents (orbital rings for Systems / portal rings for Multiverse)
+  const systemsRingsGroup = new THREE.Group();
+  systemsRingsGroup.visible = false;
+  atlasGroup.add(systemsRingsGroup);
+
+  [2.5, 4.5, 6.6].forEach((r, i) => {
+    const ringGeo = new THREE.RingGeometry(r - 0.03, r + 0.03, 72);
+    const ringMat = new THREE.MeshBasicMaterial({
+      color: i === 1 ? 0xe6c68a : 0x9e7c4c,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.35
+    });
+    const ring = new THREE.Mesh(ringGeo, ringMat);
+    ring.position.z = 0.22;
+    systemsRingsGroup.add(ring);
+  });
+
+  const multiverseGridGroup = new THREE.Group();
+  multiverseGridGroup.visible = false;
+  atlasGroup.add(multiverseGridGroup);
+
+  const mvWire = new THREE.LineSegments(
+    new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(3.8, 1)),
+    new THREE.LineBasicMaterial({ color: 0xc82634, transparent: true, opacity: 0.28 })
+  );
+  mvWire.position.set(0.3, 0.2, 1.3);
+  multiverseGridGroup.add(mvWire);
+
+  // Dynamic group for active layer's beacons, arcs, and animated flow particles
+  const activeLayerGroup = new THREE.Group();
+  atlasGroup.add(activeLayerGroup);
+
+  let beaconMeshes = [];
+  let haloMeshes = [];
+  let processFlows = []; // { curve, particles: [{ mesh, offset, speed }] }
+
+  function buildLayerScene(layerKey) {
+    // Clear previous dynamic children
+    while (activeLayerGroup.children.length > 0) {
+      activeLayerGroup.remove(activeLayerGroup.children[0]);
+    }
+    beaconMeshes = [];
+    haloMeshes = [];
+    processFlows = [];
+
+    const layerData = LAYERS[layerKey];
+    terraContinentsGroup.visible = layerKey === 'Terra';
+    systemsRingsGroup.visible = layerKey === 'Systems';
+    multiverseGridGroup.visible = layerKey === 'Multiverse';
+    layerBadge.textContent = layerData.badge;
+
+    // Create 3D beacons (core + outer ring + halo + vertical spire)
+    layerData.nodes.forEach((node, idx) => {
+      const nodeObj = new THREE.Group();
+      nodeObj.position.set(node.x, node.y, node.z);
+      nodeObj.userData = { nodeIndex: idx };
+
+      // Glowing crimson core sphere
+      const coreGeo = new THREE.SphereGeometry(0.19 * node.scale, 20, 20);
+      const coreMat = new THREE.MeshBasicMaterial({ color: 0xe02433 });
+      const core = new THREE.Mesh(coreGeo, coreMat);
+      core.userData = { nodeIndex: idx };
+      nodeObj.add(core);
+
+      // Bright center pinpoint
+      const pinGeo = new THREE.SphereGeometry(0.075 * node.scale, 12, 12);
+      const pinMat = new THREE.MeshBasicMaterial({ color: 0xfff2e6 });
+      const pin = new THREE.Mesh(pinGeo, pinMat);
+      pin.position.z = 0.14 * node.scale;
+      pin.userData = { nodeIndex: idx };
+      nodeObj.add(pin);
+
+      // Outer golden/crimson beacon ring
+      const ringGeo = new THREE.RingGeometry(0.28 * node.scale, 0.36 * node.scale, 28);
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: idx === selectedNodeIndex ? 0xf3d296 : 0xff5a66,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.9
+      });
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.position.z = 0.04;
+      ring.userData = { nodeIndex: idx };
+      nodeObj.add(ring);
+
+      // Pulsing outer halo disc
+      const haloGeo = new THREE.RingGeometry(0.42 * node.scale, 0.62 * node.scale, 28);
+      const haloMat = new THREE.MeshBasicMaterial({
+        color: 0xc82634,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.36
+      });
+      const halo = new THREE.Mesh(haloGeo, haloMat);
+      halo.position.z = 0.02;
+      halo.userData = { nodeIndex: idx };
+      nodeObj.add(halo);
+      haloMeshes.push({ mesh: halo, baseScale: node.scale });
+
+      // Subtle vertical beacon column for 3D depth
+      const spireGeo = new THREE.CylinderGeometry(0.025, 0.025, 0.55, 10);
+      spireGeo.rotateX(Math.PI / 2);
+      const spireMat = new THREE.MeshBasicMaterial({
+        color: 0xe6c68a,
+        transparent: true,
+        opacity: idx === selectedNodeIndex ? 0.75 : 0.25
+      });
+      const spire = new THREE.Mesh(spireGeo, spireMat);
+      spire.position.z = 0.28;
+      spire.userData = { nodeIndex: idx };
+      nodeObj.add(spire);
+
+      activeLayerGroup.add(nodeObj);
+      beaconMeshes.push({ group: nodeObj, ring, spire, idx });
+    });
+
+    // Create curved 3D trade/energy process arcs + moving particles
+    const particleGeo = new THREE.SphereGeometry(0.085, 12, 12);
+    const particleMat = new THREE.MeshBasicMaterial({ color: 0xffd28a });
+
+    layerData.links.forEach(([fromIdx, toIdx, arcHeight], lIdx) => {
+      const a = layerData.nodes[fromIdx];
+      const b = layerData.nodes[toIdx];
+      if (!a || !b) return;
+
+      const start = new THREE.Vector3(a.x, a.y, a.z);
+      const end = new THREE.Vector3(b.x, b.y, b.z);
+      const mid = new THREE.Vector3().addVectors(start, end).multiplyScalar(0.5);
+      mid.z += arcHeight + 0.85;
+
+      const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
+      const arcPts = curve.getPoints(44);
+      const arcGeo = new THREE.BufferGeometry().setFromPoints(arcPts);
+      const isConnectedToSelected = fromIdx === selectedNodeIndex || toIdx === selectedNodeIndex;
+
+      const arcMat = new THREE.LineBasicMaterial({
+        color: isConnectedToSelected ? 0xff4250 : 0xb81d2a,
+        transparent: true,
+        opacity: isConnectedToSelected ? 0.95 : 0.52
+      });
+      activeLayerGroup.add(new THREE.Line(arcGeo, arcMat));
+
+      // Animated process pulses traveling along each arc
+      const flowParticles = [];
+      const count = isConnectedToSelected ? 3 : 2;
+      for (let p = 0; p < count; p++) {
+        const pMesh = new THREE.Mesh(particleGeo, particleMat);
+        activeLayerGroup.add(pMesh);
+        flowParticles.push({
+          mesh: pMesh,
+          offset: (p / count + lIdx * 0.17) % 1,
+          speed: (isConnectedToSelected ? 0.22 : 0.14) + (lIdx % 3) * 0.025
+        });
+      }
+      processFlows.push({ curve, particles: flowParticles });
+    });
+
+    updateHud();
+    renderNodePills();
+  }
+
+  function updateHud() {
+    const node = LAYERS[currentLayerKey].nodes[selectedNodeIndex] || LAYERS[currentLayerKey].nodes[0];
+    hudNodeName.textContent = node.name;
+    hudNodeCode.textContent = `${node.id} · ${node.status}`;
+    hudFlow.textContent = node.flow;
+    hudYield.textContent = node.yield;
+    hudEnergy.textContent = node.energy;
+    hudStatus.textContent = node.status;
+    hudProcessText.innerHTML = `<strong>Active Process:</strong> ${node.process}`;
+    hudWorldSummary.textContent = `MODE: ${currentWorldMode.toUpperCase()} · ${currentAnalyticLayer.toUpperCase()}`;
+
+    beaconMeshes.forEach(({ ring, spire, idx }) => {
+      const active = idx === selectedNodeIndex;
+      ring.material.color.setHex(active ? 0xf3d296 : 0xff5a66);
+      spire.material.opacity = active ? 0.8 : 0.22;
+    });
+
+    document.querySelectorAll('.hud-node-chip').forEach((chip, i) => {
+      chip.classList.toggle('active', i === selectedNodeIndex);
+    });
+  }
+
+  function applyWorldAndAnalyticModes() {
+    const profile = ANALYTIC_PROFILES[currentAnalyticLayer] || ANALYTIC_PROFILES.Geographic;
+    landMat.color.setHex(profile.landColor);
+    landMat.roughness = profile.landRoughness;
+    buildingMat.color.setHex(profile.buildingColor);
+
+    // World mode governs how real geographic grid vs tactical overlays appear
+    geoBoundaryGroup.visible = currentWorldMode === 'Hybrid' || currentWorldMode === 'Real Geo';
+    boardMesh.material.color.setHex(currentWorldMode === 'Tactical' ? 0x130e0b : 0x1b120c);
+
+    // Adjust building heights according to analytical layer & world mode
+    const modeBoost = currentWorldMode === 'Tactical' ? 1.25 : currentWorldMode === 'Hybrid' ? 1.05 : 0.85;
+    buildingEntries.forEach((entry) => {
+      const focusBoost = entry.nodeIndex === selectedNodeIndex ? 1.25 : 1.0;
+      const targetH = entry.baseHeight * profile.heightScale * modeBoost * focusBoost;
+      entry.mesh.scale.z = targetH;
+    });
+
+    updateHud();
+  }
+
+  function renderNodePills() {
+    const nodes = LAYERS[currentLayerKey].nodes;
+    hudNodePills.innerHTML = '';
+
+    nodes.forEach((node, idx) => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'hud-node-chip' + (idx === selectedNodeIndex ? ' active' : '');
+      chip.textContent = node.id;
+      chip.title = node.name;
+      chip.addEventListener('click', () => {
+        selectedNodeIndex = idx;
+        rebuildActiveLayer(currentLayerKey);
+      });
+      hudNodePills.appendChild(chip);
+    });
+  }
+
+  function rebuildActiveLayer(layerKey) {
+    buildLayerScene(layerKey);
+    buildProceduralDistrictsForLayer(layerKey);
+    applyWorldAndAnalyticModes();
+  }
+
+  // Raycaster for clicking beacons on the 3D map
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+
+  let isDragging = false;
+  let dragMoved = false;
+  let prevX = 0;
+  let prevY = 0;
+  let rotX = -0.14;
+  let rotY = 0.0;
+  let panX = 0;
+  let panY = -0.25;
+  let zoomDist = DEFAULT_CAM.z;
+
+  function syncCompass() {
+    const deg = (rotY * 180) / Math.PI;
+    compassEl.style.transform = `rotate(${deg.toFixed(1)}deg)`;
+  }
+
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button') || e.target.closest('.telemetry-hud') || e.target.closest('.connectors-drawer')) return;
+    isDragging = true;
+    dragMoved = false;
+    prevX = e.clientX;
+    prevY = e.clientY;
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - prevX;
+    const dy = e.clientY - prevY;
+    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) dragMoved = true;
+    prevX = e.clientX;
+    prevY = e.clientY;
+
+    if (e.shiftKey) {
+      // Shift + drag pans camera across districts/regions
+      panX = Math.max(-5.5, Math.min(5.5, panX - dx * 0.012));
+      panY = Math.max(-3.5, Math.min(3.5, panY + dy * 0.012));
+    } else {
+      rotY = Math.max(-0.55, Math.min(0.55, rotY + dx * 0.0045));
+      rotX = Math.max(-0.52, Math.min(0.28, rotX + dy * 0.004));
+    }
+    syncCompass();
+  });
+
+  window.addEventListener('pointerup', (e) => {
+    if (!isDragging) return;
+    isDragging = false;
+
+    if (
+      !dragMoved &&
+      e.target.closest('#atlasStage') &&
+      !e.target.closest('button') &&
+      !e.target.closest('.telemetry-hud') &&
+      !e.target.closest('.connectors-drawer')
+    ) {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+
+      const targets = activeLayerGroup.children.flatMap((c) => (c.children && c.children.length ? c.children : c));
+      const hits = raycaster.intersectObjects(targets, true);
+      if (hits.length > 0) {
+        const hitIdx = hits[0].object.userData.nodeIndex;
+        if (typeof hitIdx === 'number') {
+          selectedNodeIndex = hitIdx;
+          rebuildActiveLayer(currentLayerKey);
+        }
+      }
+    }
+  });
+
+  // Wheel zoom
+  stage.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    zoomDist = Math.max(5.2, Math.min(18.5, zoomDist + e.deltaY * 0.008));
+  }, { passive: false });
+
+  // Zoom / Reset buttons
+  document.getElementById('zoomIn3d').addEventListener('click', () => {
+    zoomDist = Math.max(5.2, +(zoomDist - 1.6).toFixed(2));
+  });
+  document.getElementById('zoomOut3d').addEventListener('click', () => {
+    zoomDist = Math.min(18.5, +(zoomDist + 1.6).toFixed(2));
+  });
+  document.getElementById('reset3d').addEventListener('click', () => {
+    rotX = -0.14;
+    rotY = 0.0;
+    panX = 0;
+    panY = -0.25;
+    zoomDist = DEFAULT_CAM.z;
+    syncCompass();
+  });
+
+  // World mode switcher (Hybrid / Real Geo / Tactical)
+  document.querySelectorAll('.world-mode-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.world-mode-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentWorldMode = btn.dataset.worldMode;
+      applyWorldAndAnalyticModes();
+    });
+  });
+
+  // Analytical map layer buttons (Geographic / Political / Investments / Resources)
+  document.querySelectorAll('.analytic-layer-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.analytic-layer-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentAnalyticLayer = btn.dataset.analytic;
+      applyWorldAndAnalyticModes();
+    });
+  });
+
+  // Layer switching tabs (Terra · Systems · Multiverse)
+  document.querySelectorAll('.layer-tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.layer-tab-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentLayerKey = btn.dataset.layer;
+      selectedNodeIndex = 0;
+      rebuildActiveLayer(currentLayerKey);
+    });
+  });
+
+  // Arrow button cycles active node/process
+  document.getElementById('cycleProcessBtn').addEventListener('click', () => {
+    const count = LAYERS[currentLayerKey].nodes.length;
+    selectedNodeIndex = (selectedNodeIndex + 1) % count;
+    rebuildActiveLayer(currentLayerKey);
+  });
+
+  // ================= CONNECTOR STUBS (NEWS FEED + ORCHESTRATOR BRIDGE) =================
+  const connectorsDrawer = document.getElementById('connectorsDrawer');
+  const connectorsToggleBtn = document.getElementById('connectorsToggleBtn');
+  const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+  const connectorLed = document.getElementById('connectorLed');
+
+  const newsLog = document.getElementById('newsLog');
+  const orchLog = document.getElementById('orchLog');
+  const newsStubState = document.getElementById('newsStubState');
+  const orchStubState = document.getElementById('orchStubState');
+
+  function formatUtcShort() {
+    const now = new Date();
+    return now.toISOString().slice(11, 19) + 'Z';
+  }
+
+  function appendStubLog(container, message) {
+    const line = document.createElement('div');
+    line.className = 'stub-log-line';
+    line.innerHTML = `<span class="stub-log-ts">[${formatUtcShort()}]</span> ${message}`;
+    container.prepend(line);
+    while (container.children.length > 14) {
+      container.removeChild(container.lastChild);
+    }
+  }
+
+  function setDrawerOpen(open) {
+    connectorsDrawer.classList.toggle('open', open);
+    connectorsToggleBtn.classList.toggle('open', open);
+    connectorsToggleBtn.setAttribute('aria-expanded', String(open));
+  }
+
+  connectorsToggleBtn.addEventListener('click', () => {
+    setDrawerOpen(!connectorsDrawer.classList.contains('open'));
+  });
+  closeDrawerBtn.addEventListener('click', () => setDrawerOpen(false));
+
+  // News Feed Adapter Stub
+  let newsPolling = true;
+  const sampleNewsEvents = [
+    { headline: 'Sovereign bond liquidity surge in Western Hub', nodeIdx: 0, yieldDelta: '+0.24%', process: 'News Adapter → Capital Inflow Rebalance at Western Hub' },
+    { headline: 'Eurasian compute cluster reaches 99.4% utilization', nodeIdx: 2, yieldDelta: '+0.38%', process: 'News Adapter → High-Density Compute Dispatch Spike' },
+    { headline: 'Atlantic quantum relay firmware attestation verified', nodeIdx: 5, yieldDelta: '+0.15%', process: 'News Adapter → Low-Latency Clearing Route Verified' }
+  ];
+  let newsEventCursor = 0;
+
+  function triggerSimulatedNewsEvent(customItem) {
+    const item = customItem || sampleNewsEvents[newsEventCursor % sampleNewsEvents.length];
+    newsEventCursor += 1;
+    const nodes = LAYERS[currentLayerKey].nodes;
+    const targetIdx = item.nodeIdx % nodes.length;
+    selectedNodeIndex = targetIdx;
+    nodes[targetIdx].yield = item.yieldDelta;
+    nodes[targetIdx].process = item.process;
+    rebuildActiveLayer(currentLayerKey);
+    appendStubLog(newsLog, `NEWS: ${item.headline} (${nodes[targetIdx].id})`);
+  }
+
+  document.getElementById('newsSaveBtn').addEventListener('click', () => {
+    const url = document.getElementById('newsEndpointInput').value.trim();
+    appendStubLog(newsLog, `Endpoint bound → ${url || 'mock://news-stub'}`);
+  });
+
+  document.getElementById('newsToggleBtn').addEventListener('click', function () {
+    newsPolling = !newsPolling;
+    this.textContent = newsPolling ? 'Pause Poll' : 'Resume Poll';
+    newsStubState.textContent = newsPolling ? 'STREAMING' : 'PAUSED';
+    newsStubState.className = 'stub-state ' + (newsPolling ? 'connected' : 'paused');
+    appendStubLog(newsLog, newsPolling ? 'Feed polling resumed.' : 'Feed polling paused.');
+  });
+
+  document.getElementById('newsPushEventBtn').addEventListener('click', () => {
+    triggerSimulatedNewsEvent();
+  });
+
+  // Orchestrator Bridge Adapter Stub
+  const orchestratorJobs = [
+    { jobId: 'JOB-8841', cmd: 'REBALANCE_CORRIDOR', desc: 'Orchestrator → Corridor Liquidity & Route Weight Sync' },
+    { jobId: 'JOB-8842', cmd: 'VERIFY_REGISTRY_SEAL', desc: 'Orchestrator → Cryptographic Ledger Attestation Pass' },
+    { jobId: 'JOB-8843', cmd: 'SCALE_DISTRICT_LOD', desc: 'Orchestrator → Procedural District Telemetry Allocation' }
+  ];
+  let orchCursor = 0;
+
+  function dispatchOrchestratorTick(pingOnly) {
+    const nodes = LAYERS[currentLayerKey].nodes;
+    const activeNode = nodes[selectedNodeIndex];
+    if (pingOnly) {
+      orchStubState.textContent = 'SYNCED';
+      orchStubState.className = 'stub-state connected';
+      connectorLed.style.background = '#38d960';
+      appendStubLog(orchLog, `SYNC OK · ${nodes.length} nodes · ${currentWorldMode} / ${currentAnalyticLayer}`);
+      return;
+    }
+
+    const job = orchestratorJobs[orchCursor % orchestratorJobs.length];
+    orchCursor += 1;
+    activeNode.status = 'VERIFIED';
+    activeNode.process = `${job.desc} [${job.jobId}]`;
+    updateHud();
+    appendStubLog(orchLog, `DISPATCH ${job.cmd} (${job.jobId}) → ${activeNode.id}`);
+  }
+
+  document.getElementById('orchSaveBtn').addEventListener('click', () => {
+    const url = document.getElementById('orchEndpointInput').value.trim();
+    appendStubLog(orchLog, `Bridge target set → ${url || 'mock://orchestrator-stub'}`);
+  });
+
+  document.getElementById('orchHeartbeatBtn').addEventListener('click', () => {
+    dispatchOrchestratorTick(true);
+  });
+
+  document.getElementById('orchDispatchBtn').addEventListener('click', () => {
+    dispatchOrchestratorTick(false);
+  });
+
+  // Seed initial stub logs & periodic background heartbeat/news stub ticks
+  appendStubLog(newsLog, 'Adapter initialized in stub mode.');
+  appendStubLog(orchLog, 'Bridge handshake complete with federated orchestrator.');
+
+  setInterval(() => {
+    if (newsPolling) {
+      appendStubLog(newsLog, `Heartbeat check (${currentWorldMode}) · 0 anomalies`);
+    }
+  }, 14000);
+
+  // Resize handler
+  function handleResize() {
+    const w = stage.clientWidth || 800;
+    const h = stage.clientHeight || 500;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+  }
+  window.addEventListener('resize', handleResize);
+
+  // Initialize scene & start animation loop on load
+  rebuildActiveLayer(currentLayerKey);
+  syncCompass();
+
+  let clockTime = 0;
+  function animate() {
+    requestAnimationFrame(animate);
+    clockTime += 0.016;
+
+    // Smooth camera, pan & tilt interpolation + LOD tier feedback
+    camera.position.z += (zoomDist - camera.position.z) * 0.1;
+    camera.position.x += (panX + Math.sin(rotY) * camera.position.z * 0.35 - camera.position.x) * 0.12;
+    camera.position.y += (panY - Math.sin(rotX) * camera.position.z * 0.42 - camera.position.y) * 0.12;
+    camera.lookAt(panX * 0.65, panY * 0.65 - 0.15, 0);
+
+    const closeZoomFactor = Math.max(0, Math.min(1, (11.5 - camera.position.z) / 5.5));
+    proceduralCityGroup.visible = currentWorldMode === 'Tactical' || currentWorldMode === 'Hybrid' || closeZoomFactor > 0.25;
+    hudLodTier.textContent = closeZoomFactor > 0.55
+      ? 'LOD: DISTRICT / BUILDINGS'
+      : closeZoomFactor > 0.2
+        ? 'LOD: REGIONAL CORRIDORS'
+        : 'LOD: ORBITAL ATLAS';
+
+    atlasGroup.rotation.x += (rotX - atlasGroup.rotation.x) * 0.12;
+    atlasGroup.rotation.y += (rotY - atlasGroup.rotation.y) * 0.12;
+
+    // Pulse active & regional halos
+    haloMeshes.forEach(({ mesh, baseScale }, i) => {
+      const pulse = 1 + Math.sin(clockTime * 3.1 + i * 1.1) * 0.16;
+      const selBoost = i === selectedNodeIndex ? 1.25 : 1.0;
+      mesh.scale.set(pulse * selBoost, pulse * selBoost, 1);
+    });
+
+    // Move process particles along curved arcs
+    processFlows.forEach((flow) => {
+      flow.particles.forEach((p) => {
+        p.offset = (p.offset + p.speed * 0.016) % 1;
+        const pos = flow.curve.getPointAt(p.offset);
+        p.mesh.position.copy(pos);
+      });
+    });
+
+    if (currentLayerKey === 'Multiverse') {
+      mvWire.rotation.z = clockTime * 0.18;
+      mvWire.rotation.y = clockTime * 0.25;
+    }
+
+    renderer.render(scene, camera);
+  }
+
+  window.onload = function () {
+    handleResize();
+    animate();
+  };
+})();
+</script>
+</body>
+</html>
