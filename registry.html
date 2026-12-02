@@ -1326,6 +1326,36 @@ body.compact-tables .cap-table td,body.compact-tables .cap-table th{padding:6px 
 <main class="module-shell" id="capitalModuleView" aria-live="polite"></main>
 <div class="cap-toast" id="capitalToast" role="status" aria-live="polite"></div>
 <div id="capitalModalRoot"></div>
+<style>
+.cap-strategic-band{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(260px,.82fr) minmax(360px,1.18fr);gap:clamp(28px,5vw,84px);align-items:center;max-width:1760px;margin:34px auto 0;padding:clamp(30px,4.5vw,62px) clamp(22px,4vw,58px);overflow:hidden;border-top:1px solid rgba(173,133,83,.48);border-bottom:1px solid rgba(173,133,83,.28);background:linear-gradient(112deg,rgba(47,31,22,.96),rgba(25,17,13,.98) 58%,rgba(39,24,19,.96));color:#e9dcc3}
+.cap-strategic-band:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 12% 50%,rgba(150,91,54,.16),transparent 48%),linear-gradient(90deg,transparent,rgba(198,160,108,.045),transparent)}
+.cap-strategic-values{display:flex;flex-direction:column;gap:9px;font-family:"Cinzel",Georgia,serif;font-size:clamp(19px,2.1vw,29px);font-weight:600;letter-spacing:.16em;line-height:1.35;color:#e3d2b4}
+.cap-strategic-values span:nth-child(2){color:#b58c5e}
+.cap-strategic-values span:nth-child(3){color:#a84b3e}
+.cap-strategic-copy{max-width:760px}
+.cap-strategic-kicker{margin:0 0 10px;color:#b58c5e;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase}
+.cap-strategic-copy h2{margin:0;color:#eee2cb;font-family:"Cinzel",Georgia,serif;font-size:clamp(23px,3vw,38px);font-weight:600;letter-spacing:.09em;line-height:1.2}
+.cap-strategic-copy h3{margin:10px 0 13px;color:#c7a77b;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(21px,2.3vw,29px);font-weight:500;font-style:italic;letter-spacing:.035em}
+.cap-strategic-copy p{max-width:650px;margin:0;color:#c8b99f;font-family:"Source Serif 4",Georgia,serif;font-size:16px;line-height:1.65}
+.cap-strategic-link{display:inline-flex;align-items:center;gap:12px;margin-top:22px;padding:11px 0;border-bottom:1px solid rgba(177,135,82,.7);color:#e0c49a;text-decoration:none;font-family:"Cinzel",Georgia,serif;font-size:11px;font-weight:600;letter-spacing:.13em;transition:color .2s,border-color .2s,gap .2s}
+.cap-strategic-link:hover{color:#fff0d4;border-color:#d2a36a;gap:18px}
+@media(max-width:720px){.cap-strategic-band{grid-template-columns:1fr;gap:25px;margin-top:24px;padding:30px 22px}.cap-strategic-values{flex-direction:row;flex-wrap:wrap;gap:7px 17px;font-size:16px;letter-spacing:.1em}.cap-strategic-values span{white-space:nowrap}.cap-strategic-copy p{font-size:15px}}
+</style>
+<section class="cap-strategic-band" aria-labelledby="capStrategicTitle">
+  <div class="cap-strategic-values" aria-label="Strategic principles">
+    <span>STABILITY</span>
+    <span>PROSPERITY</span>
+    <span>COOPERATION</span>
+  </div>
+  <div class="cap-strategic-copy">
+    <p class="cap-strategic-kicker">TRAMPILLERA CAPITAL · GLOBAL ECONOMIC ATLAS</p>
+    <h2 id="capStrategicTitle">STRATEGIC OVERVIEW</h2>
+    <h3>Growth. Balance. Control.</h3>
+    <p>A unified ecosystem for sustainable development, intelligent markets and verified opportunities.</p>
+    <a class="cap-strategic-link" href="https://trampillera-capital.onrender.com/index.html#opportunities">EXPLORE THE ECOSYSTEM <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
 <footer class="bottom-bar">
     <div class="bottom-bar-inner">
       <div class="footer-left">
