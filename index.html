@@ -1123,6 +1123,80 @@ body {
     text-align: center;
   }
 }
+
+/* ================= CAPITAL SYSTEM EXPANSION ================= */
+:root{--capital-focus:rgba(124,20,29,.22)}
+button,input,select,textarea{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #9e1b26;outline-offset:3px}
+.nav-item[aria-current="page"]{color:#fff1d7;background:linear-gradient(180deg,rgba(158,27,38,.35),rgba(79,11,17,.25));box-shadow:inset 0 -2px 0 #c7a265}
+.nav-item{cursor:pointer}
+.data-disclosure{display:flex;align-items:center;gap:9px;padding:8px 14px;background:linear-gradient(90deg,#4b0b12,#281711);border-top:1px solid #9d7548;border-bottom:1px solid #76532e;color:#f0dfbf;font:10px "IBM Plex Mono",monospace;letter-spacing:.08em}
+.data-disclosure strong{color:#f3c97f}
+.data-disclosure .disclosure-mark{width:7px;height:7px;border-radius:50%;background:#d9a44e;box-shadow:0 0 8px #d9a44e}
+.module-shell{max-width:1760px;width:100%;margin:0 auto;padding:18px 20px 28px;min-height:calc(100vh - 250px)}
+.module-shell[hidden]{display:none}
+.module-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:4px 0 16px;padding:0 2px 13px;border-bottom:1px solid #755b3c}
+.module-kicker{font:10px "IBM Plex Mono",monospace;letter-spacing:.16em;color:#d1b47f;text-transform:uppercase}
+.module-heading h2{font:600 clamp(24px,3vw,38px) "Cinzel",serif;color:#f1dfbf;letter-spacing:.04em;margin-top:5px}
+.module-heading p{color:#cdbb9c;font:italic 17px "Cormorant Garamond",serif;margin-top:4px}
+.module-actions{display:flex;flex-wrap:wrap;gap:8px}
+.cap-btn{border:1px solid #9a784b;border-radius:3px;background:linear-gradient(180deg,#7f1720,#4f0b11);color:#f4e4c7;padding:9px 13px;font:600 10px "Cinzel",serif;letter-spacing:.08em;cursor:pointer;box-shadow:0 3px 9px #100905}
+.cap-btn.secondary{background:linear-gradient(180deg,#39291d,#20150f);border-color:#806440}
+.cap-btn:hover{filter:brightness(1.15)}
+.cap-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.cap-panel{position:relative;min-width:0;border:1px solid #96784f;border-radius:4px;padding:16px;background:radial-gradient(ellipse at 10% 0%,rgba(255,248,230,.48),transparent 48%),linear-gradient(145deg,#e4d2b2,#c4a982);color:#21170f;box-shadow:0 8px 22px rgba(0,0,0,.5),inset 0 1px rgba(255,255,255,.5)}
+.cap-panel:after{content:"";position:absolute;inset:4px;border:1px solid rgba(105,76,43,.22);pointer-events:none}
+.cap-panel>*{position:relative;z-index:1}
+.cap-panel h3{font:700 13px "Cinzel",serif;letter-spacing:.06em;color:#2b1b12;margin-bottom:12px}
+.cap-panel .subhead{font:italic 15px "Cormorant Garamond",serif;color:#66503a}
+.cap-panel.span-12{grid-column:span 12}.cap-panel.span-8{grid-column:span 8}.cap-panel.span-7{grid-column:span 7}.cap-panel.span-6{grid-column:span 6}.cap-panel.span-5{grid-column:span 5}.cap-panel.span-4{grid-column:span 4}.cap-panel.span-3{grid-column:span 3}
+.cap-metric{display:flex;flex-direction:column;gap:5px;min-height:104px}
+.cap-metric .label{font:10px "IBM Plex Mono",monospace;letter-spacing:.1em;color:#72583a;text-transform:uppercase}
+.cap-metric strong{font:700 clamp(24px,3vw,34px) "Source Serif 4",serif;color:#25180f}
+.cap-metric small{font:12px "Source Serif 4",serif;color:#5d4934}
+.cap-metric .metric-note{color:#8a1b24;font:10px "IBM Plex Mono",monospace}
+.cap-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.cap-search,.cap-select,.cap-input,.cap-textarea{width:100%;min-width:0;border:1px solid #967a54;border-radius:3px;background:rgba(255,248,232,.65);color:#25190f;padding:10px 11px;font:13px "Source Serif 4",serif}
+.cap-search{max-width:360px}
+.cap-table-wrap{overflow:auto;border:1px solid rgba(94,71,44,.35);border-radius:3px}
+.cap-table{width:100%;border-collapse:collapse;font-size:13px;min-width:620px}
+.cap-table th{background:#39271b;color:#f1dfc0;text-align:left;font:10px "IBM Plex Mono",monospace;letter-spacing:.08em;padding:10px}
+.cap-table td{padding:10px;border-bottom:1px solid rgba(94,71,44,.2);color:#2b1d13}
+.cap-table tr:last-child td{border-bottom:0}
+.cap-table tbody tr:hover{background:rgba(255,255,255,.22)}
+body.compact-tables .cap-table td,body.compact-tables .cap-table th{padding:6px 8px}
+.cap-table td strong{font-weight:700}
+.cap-tag{display:inline-block;border:1px solid rgba(93,67,38,.4);border-radius:2px;padding:3px 6px;font:9px "IBM Plex Mono",monospace;letter-spacing:.04em;text-transform:uppercase;color:#4b3824;white-space:nowrap}
+.cap-tag.good{color:#1d5a2c;border-color:#4c8758}.cap-tag.watch{color:#845813;border-color:#b58a43}.cap-tag.risk{color:#8d1721;border-color:#b05b61}
+.cap-empty{padding:24px;text-align:center;color:#69533b;font-style:italic}
+.cap-list{display:grid;gap:8px}
+.cap-list-item{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid rgba(94,71,44,.22)}
+.cap-list-item:last-child{border-bottom:0}
+.cap-list-item strong{display:block;color:#2a1b11;font-size:14px}
+.cap-list-item small{display:block;color:#6b5237;margin-top:3px}
+.cap-bar{height:7px;background:rgba(77,53,30,.18);border-radius:10px;overflow:hidden;margin-top:7px}
+.cap-bar span{display:block;height:100%;background:linear-gradient(90deg,#7c141d,#c7a265);border-radius:10px}
+.cap-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cap-field{display:grid;gap:5px}
+.cap-field label{font:10px "IBM Plex Mono",monospace;color:#665038;letter-spacing:.08em;text-transform:uppercase}
+.cap-field.full{grid-column:1/-1}
+.cap-notice{padding:11px 13px;border-left:3px solid #8a6c40;background:rgba(91,62,30,.09);color:#5a442c;font-size:12px;line-height:1.5}
+.cap-switch-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(94,71,44,.2)}
+.cap-switch-row:last-child{border:0}
+.cap-switch-row strong{display:block;font-size:14px}.cap-switch-row small{display:block;color:#6c553b;margin-top:3px}
+.cap-switch{accent-color:#7c141d;width:18px;height:18px}
+.cap-toast{position:fixed;right:20px;bottom:22px;z-index:80;max-width:min(380px,calc(100vw - 40px));padding:12px 16px;border:1px solid #b38b53;background:#26170f;color:#f2e2c5;box-shadow:0 8px 25px #000;opacity:0;transform:translateY(10px);pointer-events:none;transition:.2s;font:12px "IBM Plex Mono",monospace}
+.cap-toast.show{opacity:1;transform:translateY(0)}
+.cap-modal-backdrop{position:fixed;inset:0;background:rgba(8,5,3,.78);z-index:90;display:grid;place-items:center;padding:20px}
+.cap-modal{width:min(640px,100%);max-height:90vh;overflow:auto;border:1px solid #b38b53;background:linear-gradient(145deg,#e6d5b7,#c3a47b);color:#24180f;padding:22px;box-shadow:0 20px 70px #000}
+.cap-modal h3{font:700 19px "Cinzel",serif;margin-bottom:14px}
+.cap-modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.module-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.module-tab{padding:7px 11px;border:1px solid #98784e;background:rgba(255,255,255,.22);color:#352316;cursor:pointer;font:600 10px "Cinzel",serif}
+.module-tab.active{background:#71131b;color:#f5e6ca}
+@media(max-width:900px){.cap-panel.span-8,.cap-panel.span-7,.cap-panel.span-6,.cap-panel.span-5,.cap-panel.span-4,.cap-panel.span-3{grid-column:span 12}.module-heading{align-items:flex-start;flex-direction:column}.module-shell{padding:14px 12px}.cap-form-grid{grid-template-columns:1fr}.cap-field.full{grid-column:auto}}
+@media(max-width:600px){.data-disclosure{font-size:9px;line-height:1.4}.module-actions{width:100%}.module-actions .cap-btn{flex:1}.cap-panel{padding:13px}.cap-table{min-width:560px}.nav-item{padding:0 11px;font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -1217,7 +1291,7 @@ body {
   <div class="nav-ribbon">
     <div class="nav-ribbon-inner">
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#atlas" class="nav-item active">
+        <a href="#atlas" class="nav-item active" data-cap-view="dashboard" aria-current="page">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e6c68a" stroke-width="1.5">
             <circle cx="12" cy="12" r="8.5"/>
             <polygon points="12,2 14.2,9.8 22,12 14.2,14.2 12,22 9.8,14.2 2,12 9.8,9.8" fill="rgba(230,198,138,0.25)"/>
@@ -1225,11 +1299,13 @@ body {
           </svg>
           ATLAS
         </a>
-        <a href="#markets" class="nav-item">MARKETS <span class="caret">⌄</span></a>
-        <a href="#registry" class="nav-item">REGISTRY <span class="caret">⌄</span></a>
-        <a href="#analytics" class="nav-item">ANALYTICS <span class="caret">⌄</span></a>
-        <a href="#reports" class="nav-item">REPORTS <span class="caret">⌄</span></a>
-        <a href="#settings" class="nav-item">SETTINGS <span class="caret">⌄</span></a>
+        <a href="#markets" class="nav-item" data-cap-view="markets">MARKETS <span class="caret">⌄</span></a>
+        <a href="#resources" class="nav-item" data-cap-view="resources">RESOURCES <span class="caret">⌄</span></a>
+        <a href="#opportunities" class="nav-item" data-cap-view="opportunities">OPPORTUNITIES <span class="caret">⌄</span></a>
+        <a href="#registry" class="nav-item" data-cap-view="registry">REGISTRY <span class="caret">⌄</span></a>
+        <a href="#analytics" class="nav-item" data-cap-view="analytics">ANALYTICS <span class="caret">⌄</span></a>
+        <a href="#reports" class="nav-item" data-cap-view="reports">REPORTS <span class="caret">⌄</span></a>
+        <a href="#settings" class="nav-item" data-cap-view="settings">SETTINGS <span class="caret">⌄</span></a>
       </nav>
 
       <div class="nav-status">
@@ -1447,7 +1523,7 @@ body {
 
           <div class="atlas-breadcrumbs">
             <span>Terra · Systems · Multiverse</span>
-            <a href="#explore-atlas" title="Open Full Atlas">→</a>
+            <a href="#atlas" title="Open Full Atlas">→</a>
           </div>
         </div>
 
@@ -1680,7 +1756,7 @@ body {
               </p>
             </div>
 
-            <a href="#ecosystem" class="btn-crimson-cta">EXPLORE THE ECOSYSTEM &nbsp;→</a>
+            <a href="#opportunities" class="btn-crimson-cta" data-cap-view="opportunities">EXPLORE THE ECOSYSTEM &nbsp;→</a>
           </div>
 
           <!-- Etched Citadel & Mountain Landscape Illustration -->
@@ -1854,7 +1930,7 @@ body {
           </div>
 
           <div class="registry-footer-link">
-            <a href="#full-registry">View Full Registry →</a>
+            <a href="#registry">View Full Registry →</a>
           </div>
         </div>
       </section>
@@ -1969,6 +2045,12 @@ body {
 
   </main>
 
+
+  <div class="data-disclosure" role="note"><span class="disclosure-mark"></span><strong>DATA STATUS:</strong> Illustrative reference dataset · not live market quotes · no investment or trading execution · external verification required.</div>
+  <section class="module-shell" id="capitalModuleView" hidden aria-live="polite"></section>
+  <div class="cap-toast" id="capitalToast" role="status" aria-live="polite"></div>
+  <div id="capitalModalRoot"></div>
+
   <!-- FOOTER BAR -->
   <footer class="bottom-bar">
     <div class="bottom-bar-inner">
@@ -1997,37 +2079,110 @@ body {
   </footer>
 
 <script>
-// Interactive zoom on the Global Atlas map
-let mapScale = 1;
-const atlasSvg = document.getElementById('atlasMapSvg');
-document.getElementById('zoomInBtn').addEventListener('click', () => {
-  mapScale = Math.min(1.6, +(mapScale + 0.15).toFixed(2));
-  atlasSvg.style.transform = `scale(${mapScale})`;
+(function(){
+'use strict';
+const $=(q,root=document)=>root.querySelector(q);
+const $$=(q,root=document)=>Array.from(root.querySelectorAll(q));
+const storeKey='trampillera-capital-workspace-v1';
+const seed={
+ markets:[
+  {symbol:'GLOBAL-100',name:'Global Economic Composite',region:'Global',sector:'Index',value:'2,847.32',change:'+0.44%',status:'Reference'},
+  {symbol:'EUR-IND',name:'European Industrial Basket',region:'Europe',sector:'Industry',value:'1,284.60',change:'+0.31%',status:'Reference'},
+  {symbol:'ASI-TECH',name:'Asia Technology Basket',region:'Asia',sector:'Technology',value:'3,612.18',change:'+0.82%',status:'Reference'},
+  {symbol:'AMR-AGR',name:'Americas Agriculture Basket',region:'Americas',sector:'Agriculture',value:'986.42',change:'−0.12%',status:'Reference'},
+  {symbol:'AFR-MIN',name:'Africa Minerals Basket',region:'Africa',sector:'Mining',value:'742.90',change:'+0.18%',status:'Reference'},
+  {symbol:'MENA-ENE',name:'MENA Energy Basket',region:'MENA',sector:'Energy',value:'1,106.75',change:'+0.56%',status:'Reference'}
+ ],
+ resources:[
+  {name:'Copper',category:'Critical minerals',region:'South America',unit:'USD / tonne',reference:'8,420',signal:'Strategic',status:'Monitor'},
+  {name:'Lithium',category:'Battery materials',region:'Australia',unit:'USD / tonne',reference:'12,800',signal:'High interest',status:'Monitor'},
+  {name:'Natural gas',category:'Energy',region:'Europe',unit:'Index reference',reference:'34.6',signal:'Supply watch',status:'Watch'},
+  {name:'Wheat',category:'Agriculture',region:'Black Sea',unit:'USD / tonne',reference:'214',signal:'Seasonal',status:'Monitor'},
+  {name:'Rare earths',category:'Critical minerals',region:'East Asia',unit:'Composite reference',reference:'100.0',signal:'Strategic',status:'Watch'},
+  {name:'Fresh water',category:'Water security',region:'North Africa',unit:'Stress index',reference:'High',signal:'Structural',status:'Watch'}
+ ],
+ opportunities:[
+  {id:'OPP-001',title:'Black Sea logistics corridor',region:'Black Sea',sector:'Infrastructure',horizon:'Medium term',score:82,status:'Under review',summary:'Port, rail and storage capacity mapping; verify route, insurance and jurisdiction.'},
+  {id:'OPP-002',title:'Critical minerals processing',region:'Europe',sector:'Industry',horizon:'Long term',score:76,status:'Research',summary:'Value-chain gap assessment for refining and downstream processing.'},
+  {id:'OPP-003',title:'Agricultural cold-chain network',region:'North Africa',sector:'Agriculture',horizon:'Medium term',score:71,status:'Research',summary:'Storage, power reliability and regional demand assessment.'},
+  {id:'OPP-004',title:'Distributed energy resilience',region:'Western Balkans',sector:'Energy',horizon:'Near term',score:88,status:'Under review',summary:'Grid flexibility, storage and local generation opportunity scan.'},
+  {id:'OPP-005',title:'Water efficiency systems',region:'MENA',sector:'Water',horizon:'Long term',score:68,status:'Watchlist',summary:'Industrial reuse, leakage reduction and irrigation efficiency.'}
+ ],
+ registry:[
+  {code:'CAP-REG-0001',name:'TRAMPILLERA CAPITAL',type:'Platform',region:'Global',status:'Active',description:'Global Economic Atlas workspace'},
+  {code:'CAP-ENT-0002',name:'Global Economic Composite',type:'Index',region:'Global',status:'Reference',description:'Illustrative macro reference basket'},
+  {code:'CAP-RES-0003',name:'Critical Resources Ledger',type:'Resource',region:'Global',status:'Active',description:'Resource and supply-chain reference catalogue'},
+  {code:'CAP-OPP-0004',name:'Opportunity Observatory',type:'Opportunity',region:'Global',status:'Research',description:'Structured opportunity hypotheses'},
+  {code:'CAP-MAP-0005',name:'Regional Atlas Network',type:'Atlas layer',region:'Global',status:'Active',description:'Regional nodes and connection layer'}
+ ]
+};
+let state={markets:[...seed.markets],resources:[...seed.resources],opportunities:[...seed.opportunities],registry:[...seed.registry],watchlist:[],notes:[],customEntries:[],preferences:{compact:false,confirmExports:true}};
+try{const saved=JSON.parse(localStorage.getItem(storeKey)||'null');if(saved)state={...state,...saved,preferences:{...state.preferences,...(saved.preferences||{})}}}catch(e){}
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=msg=>{const el=$('#capitalToast');if(!el)return;el.textContent=msg;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2600)};
+const save=()=>{try{localStorage.setItem(storeKey,JSON.stringify(state));}catch(e){toast('Local storage unavailable in this browser.')}};
+const badge=status=>'<span class="cap-tag '+(/active|reference|strategic/i.test(status)?'good':/watch|review|monitor/i.test(status)?'watch':'risk')+'">'+esc(status)+'</span>';
+const table=(headers,rows)=>'<div class="cap-table-wrap"><table class="cap-table"><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>';
+const heading=(kicker,title,desc,actions='')=>'<div class="module-heading"><div><div class="module-kicker">'+kicker+'</div><h2>'+title+'</h2><p>'+desc+'</p></div><div class="module-actions">'+actions+'</div></div>';
+const button=(label,action,secondary=false)=>'<button class="cap-btn '+(secondary?'secondary':'')+'" data-action="'+action+'">'+label+'</button>';
+function dashboard(){return '';}
+function markets(){return heading('MARKET INTELLIGENCE / 01','MARKETS','Regional baskets, sector references and market structure.',button('EXPORT CSV','export-markets',true))+
+'<div class="cap-grid"><article class="cap-panel span-3 cap-metric"><span class="label">Tracked baskets</span><strong>'+state.markets.length+'</strong><small>Reference instruments</small></article><article class="cap-panel span-3 cap-metric"><span class="label">Regions represented</span><strong>06</strong><small>Global · Europe · Asia · Americas · Africa · MENA</small></article><article class="cap-panel span-3 cap-metric"><span class="label">Watchlist</span><strong>'+state.watchlist.length+'</strong><small>Locally saved instruments</small></article><article class="cap-panel span-3 cap-metric"><span class="label">Data quality</span><strong>REFERENCE</strong><small>Not a live feed</small></article><article class="cap-panel span-12"><div class="cap-toolbar"><h3>MARKET REGISTER</h3><input class="cap-search" id="marketSearch" placeholder="Search symbol, name, region or sector…"></div><div id="marketTable">'+marketRows(state.markets)+'</div></article><article class="cap-panel span-6"><h3>REGIONAL STRUCTURE</h3><div class="cap-list">'+[['Europe',78],['Asia',91],['Americas',73],['Africa',58],['MENA',66],['Black Sea',69]].map(([n,v])=>'<div><div class="cap-list-item"><strong>'+n+'</strong><span>'+v+'/100</span></div><div class="cap-bar"><span style="width:'+v+'%"></span></div></div>').join('')+'</div><p class="cap-notice" style="margin-top:12px">Scores are illustrative research-priority weights, not market performance.</p></article><article class="cap-panel span-6"><h3>MARKET INTELLIGENCE WORKFLOW</h3><div class="cap-list"><div class="cap-list-item"><div><strong>01 · Observe</strong><small>Collect dated source material and define coverage.</small></div>'+badge('Research')+'</div><div class="cap-list-item"><div><strong>02 · Normalize</strong><small>Record currency, units, geography and methodology.</small></div>'+badge('Required')+'</div><div class="cap-list-item"><div><strong>03 · Verify</strong><small>Cross-check with primary and independent sources.</small></div>'+badge('Required')+'</div><div class="cap-list-item"><div><strong>04 · Publish</strong><small>Release only with source, timestamp and confidence.</small></div>'+badge('Controlled')+'</div></div></article></div>'}
+function marketRows(items){return table(['SYMBOL / INSTRUMENT','REGION','SECTOR','REFERENCE VALUE','CHANGE','ACTION'],items.map(m=>'<tr><td><strong>'+esc(m.symbol)+'</strong><br>'+esc(m.name)+'</td><td>'+esc(m.region)+'</td><td>'+esc(m.sector)+'</td><td>'+esc(m.value)+'</td><td>'+esc(m.change)+'</td><td><button class="cap-btn secondary" data-watch="'+esc(m.symbol)+'">'+(state.watchlist.includes(m.symbol)?'SAVED':'WATCH')+'</button></td></tr>').join(''))}
+function resources(){return heading('RESOURCE INTELLIGENCE / 02','RESOURCES','Strategic materials, energy, food systems and resource security.',button('EXPORT CSV','export-resources',true))+'<div class="cap-grid"><article class="cap-panel span-4 cap-metric"><span class="label">Resource classes</span><strong>06</strong><small>Energy · minerals · food · water</small></article><article class="cap-panel span-4 cap-metric"><span class="label">Supply watchpoints</span><strong>'+state.resources.filter(x=>x.status==='Watch').length+'</strong><small>Require source verification</small></article><article class="cap-panel span-4 cap-metric"><span class="label">Coverage model</span><strong>Global</strong><small>Regional supply-chain lens</small></article><article class="cap-panel span-12"><div class="cap-toolbar"><h3>RESOURCE LEDGER</h3><input id="resourceSearch" class="cap-search" placeholder="Search resource, category or region…"></div><div id="resourceTable">'+resourceRows(state.resources)+'</div></article><article class="cap-panel span-12"><h3>RESOURCE ASSESSMENT FRAMEWORK</h3><div class="cap-grid"><div class="cap-panel span-3"><strong>Availability</strong><p class="subhead">Reserves, production, access</p></div><div class="cap-panel span-3"><strong>Concentration</strong><p class="subhead">Geographic and supplier exposure</p></div><div class="cap-panel span-3"><strong>Logistics</strong><p class="subhead">Transport, storage, processing</p></div><div class="cap-panel span-3"><strong>Resilience</strong><p class="subhead">Substitution, recycling, buffers</p></div></div></article></div>'}
+function resourceRows(items){return table(['RESOURCE','CLASS','REGION','REFERENCE','SIGNAL','STATUS'],items.map(x=>'<tr><td><strong>'+esc(x.name)+'</strong></td><td>'+esc(x.category)+'</td><td>'+esc(x.region)+'</td><td>'+esc(x.reference)+' <small>'+esc(x.unit)+'</small></td><td>'+esc(x.signal)+'</td><td>'+badge(x.status)+'</td></tr>').join(''))}
+function opportunities(){return heading('OPPORTUNITY INTELLIGENCE / 03','OPPORTUNITIES','Research hypotheses and opportunity pipeline. No recommendation is implied.',button('NEW OPPORTUNITY','new-opportunity'))+'<div class="cap-grid"><article class="cap-panel span-3 cap-metric"><span class="label">Open hypotheses</span><strong>'+state.opportunities.length+'</strong><small>Locally maintained</small></article><article class="cap-panel span-3 cap-metric"><span class="label">Average research score</span><strong>'+Math.round(state.opportunities.reduce((a,x)=>a+x.score,0)/Math.max(1,state.opportunities.length))+'</strong><small>Internal triage only</small></article><article class="cap-panel span-3 cap-metric"><span class="label">Watchlisted</span><strong>'+state.opportunities.filter(x=>x.status==='Watchlist').length+'</strong><small>Needs further evidence</small></article><article class="cap-panel span-3 cap-metric"><span class="label">Decision status</span><strong>HUMAN</strong><small>Final review remains human-led</small></article><article class="cap-panel span-12"><div class="cap-toolbar"><h3>OPPORTUNITY PIPELINE</h3><input id="opportunitySearch" class="cap-search" placeholder="Search opportunity, region or sector…"></div><div id="opportunityList">'+opportunityRows(state.opportunities)+'</div></article><article class="cap-panel span-12"><h3>ASSESSMENT DISCIPLINE</h3><p class="cap-notice">A score is a prioritization aid, not a probability of success or investment rating. Every hypothesis requires source traceability, jurisdiction review, counterparty checks, feasibility analysis and human approval before any external action.</p></article></div>'}
+function opportunityRows(items){return table(['ID / OPPORTUNITY','REGION','SECTOR','HORIZON','RESEARCH SCORE','STATUS','ACTION'],items.map(x=>'<tr><td><strong>'+esc(x.id)+'</strong><br>'+esc(x.title)+'<br><small>'+esc(x.summary)+'</small></td><td>'+esc(x.region)+'</td><td>'+esc(x.sector)+'</td><td>'+esc(x.horizon)+'</td><td><strong>'+x.score+'/100</strong></td><td>'+badge(x.status)+'</td><td><button class="cap-btn secondary" data-opportunity="'+esc(x.id)+'">DETAILS</button></td></tr>').join(''))}
+function registry(){const all=[...state.registry,...state.customEntries];return heading('ENTITY GOVERNANCE / 04','REGISTRY','Structured records for entities, partners, assets, initiatives and events.',button('ADD RECORD','new-registry'))+'<div class="cap-grid"><article class="cap-panel span-3 cap-metric"><span class="label">Registered records</span><strong>'+all.length+'</strong><small>Including local additions</small></article><article class="cap-panel span-3 cap-metric"><span class="label">Active</span><strong>'+all.filter(x=>x.status==='Active').length+'</strong><small>Declared active records</small></article><article class="cap-panel span-3 cap-metric"><span class="label">Research / reference</span><strong>'+all.filter(x=>x.status!=='Active').length+'</strong><small>Not a verification seal</small></article><article class="cap-panel span-3 cap-metric"><span class="label">Registry control</span><strong>LOCAL</strong><small>Browser workspace only</small></article><article class="cap-panel span-12"><div class="cap-toolbar"><h3>MASTER REGISTER</h3><input id="registrySearch" class="cap-search" placeholder="Search code, name, type or region…"></div><div id="registryTable">'+registryRows(all)+'</div></article><article class="cap-panel span-12"><h3>RECORD GOVERNANCE</h3><div class="cap-grid"><div class="cap-panel span-4"><strong>Identity</strong><p class="subhead">Unique code, legal name and jurisdiction.</p></div><div class="cap-panel span-4"><strong>Provenance</strong><p class="subhead">Source, owner, creation date and evidence.</p></div><div class="cap-panel span-4"><strong>Lifecycle</strong><p class="subhead">Draft, research, active, suspended, archived.</p></div></div></article></div>'}
+function registryRows(items){return table(['RECORD CODE','NAME / DESCRIPTION','TYPE','REGION','STATUS'],items.map(x=>'<tr><td><strong>'+esc(x.code)+'</strong></td><td><strong>'+esc(x.name)+'</strong><br><small>'+esc(x.description)+'</small></td><td>'+esc(x.type)+'</td><td>'+esc(x.region)+'</td><td>'+badge(x.status)+'</td></tr>').join(''))}
+function analytics(){return heading('ANALYTICAL DESK / 05','ANALYTICS','Research coverage, evidence quality and portfolio composition.',button('EXPORT SNAPSHOT','export-analytics',true))+'<div class="cap-grid"><article class="cap-panel span-3 cap-metric"><span class="label">Market references</span><strong>'+state.markets.length+'</strong><small>Illustrative sample records</small></article><article class="cap-panel span-3 cap-metric"><span class="label">Resource records</span><strong>'+state.resources.length+'</strong><small>Strategic coverage</small></article><article class="cap-panel span-3 cap-metric"><span class="label">Opportunity cases</span><strong>'+state.opportunities.length+'</strong><small>Hypothesis pipeline</small></article><article class="cap-panel span-3 cap-metric"><span class="label">Local notes</span><strong>'+state.notes.length+'</strong><small>Saved in this browser</small></article><article class="cap-panel span-6"><h3>OPPORTUNITY PRIORITY DISTRIBUTION</h3>'+state.opportunities.map(x=>'<div class="cap-list-item"><div style="flex:1"><strong>'+esc(x.title)+'</strong><div class="cap-bar"><span style="width:'+x.score+'%"></span></div></div><b>'+x.score+'</b></div>').join('')+'</article><article class="cap-panel span-6"><h3>REGIONAL RESEARCH COVERAGE</h3>'+[['Europe',5],['Asia',4],['Americas',3],['Africa',3],['MENA',4],['Black Sea',3]].map(([n,v])=>'<div class="cap-list-item"><strong>'+n+'</strong><div style="width:55%"><div class="cap-bar"><span style="width:'+v/5*100+'%"></span></div></div><span>'+v+'/5</span></div>').join('')+'<p class="cap-notice" style="margin-top:10px">Coverage indicators reflect the seeded sample structure only. They are not measures of economic size or data completeness.</p></article><article class="cap-panel span-12"><h3>RESEARCH NOTES</h3><form id="noteForm" class="cap-form-grid"><div class="cap-field full"><label for="noteText">Add an observation / research question</label><textarea id="noteText" class="cap-textarea" rows="3" placeholder="Record a source lead, caveat or research task…" required></textarea></div><div class="cap-field"><label for="noteCategory">Category</label><select id="noteCategory" class="cap-select"><option>Macro</option><option>Resources</option><option>Markets</option><option>Opportunity</option><option>Governance</option></select></div><div class="cap-field" style="align-self:end">'+button('SAVE NOTE','save-note')+'</div></form><div class="cap-list" style="margin-top:12px">'+(state.notes.length?state.notes.slice().reverse().map(n=>'<div class="cap-list-item"><div><strong>'+esc(n.category)+'</strong><small>'+esc(n.text)+'</small></div><small>'+esc(n.date)+'</small></div>').join(''):'<p class="cap-empty">No research notes recorded yet.</p>')+'</div></article></div>'}
+function reports(){return heading('INTELLIGENCE PUBLICATIONS / 06','REPORTS','Generate structured snapshots from the workspace records.',button('DOWNLOAD FULL JSON','export-json'))+'<div class="cap-grid"><article class="cap-panel span-6"><h3>GLOBAL ECONOMIC ATLAS — SNAPSHOT</h3><p class="subhead">A consolidated reference export of markets, resources, opportunities and registry records.</p><div class="cap-list" style="margin:14px 0"><div class="cap-list-item"><strong>Markets</strong><span>'+state.markets.length+' records</span></div><div class="cap-list-item"><strong>Resources</strong><span>'+state.resources.length+' records</span></div><div class="cap-list-item"><strong>Opportunities</strong><span>'+state.opportunities.length+' records</span></div><div class="cap-list-item"><strong>Registry</strong><span>'+(state.registry.length+state.customEntries.length)+' records</span></div></div>'+button('EXPORT JSON','export-json')+' '+button('EXPORT BUNDLE JSON','export-bundle',true)+'</article><article class="cap-panel span-6"><h3>REPORT BUILDER</h3><p class="subhead">Choose a dataset and create a portable working file.</p><div class="cap-field" style="margin:12px 0"><label for="reportDataset">Dataset</label><select id="reportDataset" class="cap-select"><option value="markets">Market references</option><option value="resources">Resource ledger</option><option value="opportunities">Opportunity pipeline</option><option value="registry">Registry records</option><option value="all">Complete workspace</option></select></div>'+button('GENERATE REPORT','generate-report')+'<p class="cap-notice" style="margin-top:14px">Exports are generated locally from the current browser workspace. They do not contain independently verified live feeds unless you add them yourself.</p></article><article class="cap-panel span-12"><h3>REPORTING STANDARD</h3><div class="cap-grid"><div class="cap-panel span-3"><strong>Source</strong><p class="subhead">Name and source URL.</p></div><div class="cap-panel span-3"><strong>Timestamp</strong><p class="subhead">Observation date and timezone.</p></div><div class="cap-panel span-3"><strong>Method</strong><p class="subhead">Unit, scope and transformation.</p></div><div class="cap-panel span-3"><strong>Confidence</strong><p class="subhead">Evidence level and limitations.</p></div></div></article></div>'}
+function settings(){return heading('SYSTEM ADMINISTRATION / 07','SETTINGS','Workspace preferences, data handling and operational boundaries.',button('RESET LOCAL WORKSPACE','reset-workspace',true))+'<div class="cap-grid"><article class="cap-panel span-6"><h3>WORKSPACE PREFERENCES</h3><div class="cap-switch-row"><div><strong>Compact tables</strong><small>Reduce row spacing in data registers.</small></div><input type="checkbox" class="cap-switch" id="prefCompact" '+(state.preferences.compact?'checked':'')+'></div><div class="cap-switch-row"><div><strong>Confirm before exports</strong><small>Ask before creating downloadable files.</small></div><input type="checkbox" class="cap-switch" id="prefConfirm" '+(state.preferences.confirmExports?'checked':'')+'></div><div class="cap-switch-row"><div><strong>Local persistence</strong><small>Keep watchlist, notes and added records in this browser.</small></div><span class="cap-tag good">ENABLED</span></div></article><article class="cap-panel span-6"><h3>SYSTEM BOUNDARIES</h3><div class="cap-list"><div class="cap-list-item"><div><strong>Market data</strong><small>Illustrative seed values only. No connected quote provider.</small></div>'+badge('Not live')+'</div><div class="cap-list-item"><div><strong>External verification</strong><small>Sources and claims must be checked independently.</small></div>'+badge('Manual')+'</div><div class="cap-list-item"><div><strong>Execution</strong><small>No trading, payments or capital deployment functions.</small></div>'+badge('Disabled')+'</div><div class="cap-list-item"><div><strong>Authority</strong><small>Human review owns every consequential decision.</small></div>'+badge('Required')+'</div></div></article><article class="cap-panel span-12"><h3>DATA MANAGEMENT</h3><p class="subhead">Your additions are stored in this browser local storage. They are not synchronized to a server, shared with other users or backed up remotely.</p><div class="module-actions" style="margin-top:14px">'+button('EXPORT WORKSPACE BACKUP','export-json')+button('CLEAR LOCAL NOTES','clear-notes',true)+'</div></article><article class="cap-panel span-12"><h3>VERSION & PROVENANCE</h3><div class="cap-list-item"><strong>TRAMPILLERA CAPITAL</strong><span>Global Economic Atlas · Front-end workspace</span></div><div class="cap-list-item"><strong>Data profile</strong><span>Illustrative / manually maintained</span></div><div class="cap-list-item"><strong>System rule</strong><span>NO SIMULATED SUCCESS. ONLY VERIFIED RESULTS.</span></div></article></div>'}
+const views={dashboard,markets,resources,opportunities,registry,analytics,reports,settings};
+function render(view){const shell=$('#capitalModuleView'),dash=$('.workspace');if(view==='dashboard'||view==='atlas'){shell.hidden=true;dash.hidden=false;$$('[data-cap-view]').forEach(a=>{a.classList.toggle('active',a.dataset.capView==='dashboard');if(a.dataset.capView==='dashboard')a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(view==='atlas'||view==='dashboard')window.scrollTo({top:0,behavior:'smooth'});return;}dash.hidden=true;shell.hidden=false;shell.innerHTML=views[view]?views[view]():'<p class="cap-empty">Module not found.</p>';$$$('[data-cap-view]').forEach(a=>{const active=a.dataset.capView===view;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo({top:0,behavior:'smooth'});}
+function download(name,data,type='application/json'){if(state.preferences.confirmExports&&!window.confirm('Create local export '+name+'?'))return;const blob=new Blob([data],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Export created: '+name)}
+function csv(rows){if(!rows.length)return '';const keys=[...new Set(rows.flatMap(Object.keys))];return [keys.join(','),...rows.map(r=>keys.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n')}
+function exportSet(key){download('capital-'+key+'-'+new Date().toISOString().slice(0,10)+'.csv',csv(state[key]),'text/csv;charset=utf-8')}
+function modal(title,body,submitLabel,callback){const root=$('#capitalModalRoot');root.innerHTML='<div class="cap-modal-backdrop" data-close-modal><div class="cap-modal" role="dialog" aria-modal="true" aria-label="'+esc(title)+'"><h3>'+title+'</h3>'+body+'<div class="cap-modal-actions"><button class="cap-btn secondary" data-close-modal>Cancel</button><button class="cap-btn" id="modalSubmit">'+submitLabel+'</button></div></div></div>';$('#modalSubmit').onclick=()=>{if(callback()!==false)root.innerHTML=''};$('.cap-modal-backdrop').onclick=e=>{if(e.target.hasAttribute('data-close-modal'))root.innerHTML=''};}
+function newOpportunity(){modal('REGISTER OPPORTUNITY','<form id="opForm" class="cap-form-grid"><div class="cap-field full"><label>Opportunity title</label><input class="cap-input" id="opTitle" required></div><div class="cap-field"><label>Region</label><input class="cap-input" id="opRegion" required></div><div class="cap-field"><label>Sector</label><input class="cap-input" id="opSector" required></div><div class="cap-field"><label>Horizon</label><select class="cap-select" id="opHorizon"><option>Near term</option><option>Medium term</option><option>Long term</option></select></div><div class="cap-field"><label>Research score (0–100)</label><input class="cap-input" id="opScore" type="number" min="0" max="100" value="50"></div><div class="cap-field full"><label>Summary / evidence required</label><textarea class="cap-textarea" id="opSummary" rows="3"></textarea></div></form>','SAVE RECORD',()=>{const title=$('#opTitle').value.trim();if(!title){toast('Enter a title.');return false}state.opportunities.push({id:'OPP-'+String(Date.now()).slice(-6),title,region:$('#opRegion').value.trim(),sector:$('#opSector').value.trim(),horizon:$('#opHorizon').value,score:Math.min(100,Math.max(0,Number($('#opScore').value)||0)),status:'Research',summary:$('#opSummary').value.trim()});save();render('opportunities');toast('Opportunity saved locally.');});}
+function newRegistry(){modal('ADD REGISTRY RECORD','<form id="regForm" class="cap-form-grid"><div class="cap-field"><label>Record code</label><input id="regCode" class="cap-input" value="CAP-LOCAL-'+String(Date.now()).slice(-5)+'" required></div><div class="cap-field"><label>Type</label><select id="regType" class="cap-select"><option>Entity</option><option>Partner</option><option>Asset</option><option>Event</option><option>Initiative</option></select></div><div class="cap-field full"><label>Name</label><input id="regName" class="cap-input" required></div><div class="cap-field"><label>Region</label><input id="regRegion" class="cap-input"></div><div class="cap-field"><label>Status</label><select id="regStatus" class="cap-select"><option>Research</option><option>Reference</option><option>Active</option><option>Watchlist</option></select></div><div class="cap-field full"><label>Description</label><textarea id="regDesc" class="cap-textarea" rows="2"></textarea></div></form>','ADD TO REGISTER',()=>{const name=$('#regName').value.trim();if(!name){toast('Enter a name.');return false}state.customEntries.push({code:$('#regCode').value.trim(),name,type:$('#regType').value,region:$('#regRegion').value.trim(),status:$('#regStatus').value,description:$('#regDesc').value.trim()});save();render('registry');toast('Registry record saved locally.');});}
+function showOpportunity(id){const x=state.opportunities.find(o=>o.id===id);if(!x)return;modal(esc(x.title),'<p class="subhead">'+esc(x.summary)+'</p><div class="cap-list" style="margin-top:14px"><div class="cap-list-item"><strong>Reference ID</strong><span>'+esc(x.id)+'</span></div><div class="cap-list-item"><strong>Region / Sector</strong><span>'+esc(x.region)+' / '+esc(x.sector)+'</span></div><div class="cap-list-item"><strong>Research score</strong><span>'+x.score+'/100</span></div><div class="cap-list-item"><strong>Status</strong><span>'+esc(x.status)+'</span></div></div><p class="cap-notice" style="margin-top:14px">Research hypothesis only. This score is not a recommendation, valuation, probability or investment advice.</p>','CLOSE',()=>true)}
+document.addEventListener('click',e=>{const nav=e.target.closest('[data-cap-view]');if(nav){e.preventDefault();const v=nav.dataset.capView;history.replaceState(null,'','#'+(v==='dashboard'?'atlas':v));render(v);return}const act=e.target.closest('[data-action]')?.dataset.action;if(act){if(act==='export-markets')exportSet('markets');if(act==='export-resources')exportSet('resources');if(act==='export-analytics')download('capital-analytics.json',JSON.stringify({markets:state.markets.length,resources:state.resources.length,opportunities:state.opportunities.length,notes:state.notes.length,generatedAt:new Date().toISOString(),dataStatus:'illustrative'},null,2));if(act==='export-json')download('capital-workspace-backup.json',JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2));if(act==='export-bundle')download('capital-workspace-bundle.json',JSON.stringify({markets:state.markets,resources:state.resources,opportunities:state.opportunities,registry:[...state.registry,...state.customEntries]},null,2));if(act==='generate-report'){const key=$('#reportDataset').value;const data=key==='all'?state: key==='registry'?[...state.registry,...state.customEntries]:state[key];download('capital-'+key+'-report.json',JSON.stringify({title:'TRAMPILLERA CAPITAL — '+key.toUpperCase(),generatedAt:new Date().toISOString(),dataStatus:'Illustrative / manually maintained',records:data},null,2));}if(act==='new-opportunity')newOpportunity();if(act==='new-registry')newRegistry();if(act==='save-note'){const t=$('#noteText');if(t?.value.trim()){state.notes.push({text:t.value.trim(),category:$('#noteCategory').value,date:new Date().toISOString().slice(0,10)});save();render('analytics');toast('Research note saved.')}else toast('Enter a note first.')}if(act==='clear-notes'){state.notes=[];save();render('settings');toast('Local notes cleared.')}if(act==='reset-workspace'){modal('RESET LOCAL WORKSPACE','<p>This clears locally added registry entries, notes and watchlist preferences, and restores the original reference dataset. This action cannot be undone.</p>','RESET WORKSPACE',()=>{localStorage.removeItem(storeKey);state={markets:[...seed.markets],resources:[...seed.resources],opportunities:[...seed.opportunities],registry:[...seed.registry],watchlist:[],notes:[],customEntries:[],preferences:{compact:false,confirmExports:true}};render('settings');toast('Local workspace reset.');});}return}
+const watch=e.target.closest('[data-watch]');if(watch){const sym=watch.dataset.watch;state.watchlist=state.watchlist.includes(sym)?state.watchlist.filter(x=>x!==sym):[...state.watchlist,sym];save();render('markets');toast('Watchlist updated.');return}
+const op=e.target.closest('[data-opportunity]');if(op){showOpportunity(op.dataset.opportunity);return}
 });
-document.getElementById('zoomOutBtn').addEventListener('click', () => {
-  mapScale = Math.max(1, +(mapScale - 0.15).toFixed(2));
-  atlasSvg.style.transform = `scale(${mapScale})`;
-});
-document.getElementById('resetMapBtn').addEventListener('click', () => {
-  mapScale = 1;
-  atlasSvg.style.transform = 'scale(1)';
-});
+document.addEventListener('input',e=>{if(e.target.id==='marketSearch'){$('#marketTable').innerHTML=marketRows(state.markets.filter(x=>Object.values(x).join(' ').toLowerCase().includes(e.target.value.toLowerCase())))}if(e.target.id==='resourceSearch')$('#resourceTable').innerHTML=resourceRows(state.resources.filter(x=>Object.values(x).join(' ').toLowerCase().includes(e.target.value.toLowerCase())));if(e.target.id==='opportunitySearch')$('#opportunityList').innerHTML=opportunityRows(state.opportunities.filter(x=>Object.values(x).join(' ').toLowerCase().includes(e.target.value.toLowerCase())));if(e.target.id==='registrySearch')$('#registryTable').innerHTML=registryRows([...state.registry,...state.customEntries].filter(x=>Object.values(x).join(' ').toLowerCase().includes(e.target.value.toLowerCase())))});
+document.addEventListener('change',e=>{if(e.target.id==='prefCompact'){state.preferences.compact=e.target.checked;document.body.classList.toggle('compact-tables',e.target.checked);save();toast('Preference saved.')}if(e.target.id==='prefConfirm'){state.preferences.confirmExports=e.target.checked;save();toast('Preference saved.')}});
+document.addEventListener('submit',e=>{if(e.target.id==='noteForm')e.preventDefault()});
+$$('.nav-item').forEach(a=>{if(!a.dataset.capView){const target=a.getAttribute('href')?.slice(1);if(target==='atlas')a.dataset.capView='dashboard';}});
 
-// Registry tab switching
-document.querySelectorAll('.reg-tab').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.reg-tab').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-  });
-});
-
-// Performance timeframe pills
-document.querySelectorAll('.range-pill').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.range-pill').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-  });
-});
+// Restore and extend interactions on the original dashboard.
+let mapScale=1;
+const atlasSvg=$('#atlasMapSvg');
+$('#zoomInBtn')?.addEventListener('click',()=>{mapScale=Math.min(2.2,+(mapScale+.15).toFixed(2));if(atlasSvg)atlasSvg.style.transform='scale('+mapScale+')'});
+$('#zoomOutBtn')?.addEventListener('click',()=>{mapScale=Math.max(1,+(mapScale-.15).toFixed(2));if(atlasSvg)atlasSvg.style.transform='scale('+mapScale+')'});
+$('#resetMapBtn')?.addEventListener('click',()=>{mapScale=1;if(atlasSvg)atlasSvg.style.transform='scale(1)'});
+const dashboardRegistry={
+ entities:[['TRP-001-7842','Universal Passport','Active'],['TRP-001-7843','Time-Travel Module','Active']],
+ partners:[['TRP-PAR-001','Partner Network','Research'],['TRP-PAR-002','Regional Cooperation Desk','Research']],
+ assets:[['TRP-AST-001','JARVISER Reactor','Reference'],['TRP-AST-002','NeoCube Platform','Active']],
+ events:[['TRP-EVT-001','Multiverse Gateway','Research'],['TRP-EVT-002','Atlas Update Cycle','Planned']]
+};
+$$('.reg-tab').forEach(btn=>btn.addEventListener('click',()=>{
+  $$('.reg-tab').forEach(x=>x.classList.toggle('active',x===btn));
+  const rows=dashboardRegistry[btn.dataset.tab]||[];
+  const list=$('#registryList');
+  if(list)list.innerHTML=rows.map(r=>'<div class="registry-item"><div class="reg-icon">◈</div><div><div class="reg-code">'+esc(r[0])+'</div><div class="reg-label">'+esc(r[1])+'</div></div><div class="reg-status '+(/active/i.test(r[2])?'active':'pending')+'"><span class="dot"></span>'+esc(r[2])+'</div></div>').join('');
+}));
+$$('.range-pill').forEach(btn=>btn.addEventListener('click',()=>{
+  $$('.range-pill').forEach(x=>x.classList.toggle('active',x===btn));
+  toast('Period selected: '+btn.textContent.trim()+' · chart values remain illustrative reference data.');
+}));
+document.body.classList.toggle('compact-tables',!!state.preferences.compact);
+function clock(){const el=$('#utcClock');if(el){const d=new Date();el.textContent=d.toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'UTC'})+'  '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZone:'UTC'})+' UTC'}}
+clock();setInterval(clock,1000);
+const initial=location.hash.replace('#','');if(initial&&views[initial])render(initial);
+})();
 </script>
 </body>
 </html>
