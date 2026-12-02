@@ -1607,5 +1607,34 @@ const page=(location.pathname.split('/').pop()||'index.html').replace('.html',''
 <script id="capital-inner-theme-controller">
 (()=>{const key="trampillera-capital-theme";const btn=document.getElementById("capitalThemeToggle");if(!btn)return;const apply=mode=>{document.body.classList.toggle("cap-day",mode==="day");btn.textContent=mode==="day"?"☀ DAY":"☾ NIGHT";btn.setAttribute("aria-label","Switch to "+(mode==="day"?"night":"day")+" mode");btn.setAttribute("aria-pressed",String(mode==="day"));document.documentElement.style.colorScheme=mode==="day"?"light":"dark";try{localStorage.setItem(key,mode)}catch(_){}};let saved="night";try{saved=localStorage.getItem(key)||"night"}catch(_){}apply(saved==="day"?"day":"night");btn.addEventListener("click",()=>apply(document.body.classList.contains("cap-day")?"night":"day"));})();
 </script>
+<script>
+(async function connectTrampilleraMediaFeed(){
+  const node=document.getElementById("capitalMediaTickerMessage");
+  if(!node)return;
+  const endpoint="https://trampillera-media-feedbridge.onrender.com/api/articles";
+  try{
+    const response=await fetch(endpoint,{headers:{accept:"application/json"},signal:AbortSignal.timeout(12000)});
+    if(!response.ok)throw new Error("HTTP "+response.status);
+    const payload=await response.json();
+    const items=Array.isArray(payload.items)?payload.items:[];
+    if(!items.length){
+      node.textContent="TRAMPILLERA MEDIA · FEED ONLINE · NO CURRENT HEADLINES RETURNED · EDITORIAL REVIEW REQUIRED";
+      node.dataset.feedState="online-empty";
+      return;
+    }
+    const headlines=items.slice(0,18).map(item=>{
+      const source=String(item.source||"Publisher").replace(/[·|]/g," ").trim();
+      const title=String(item.title||"").replace(/\s+/g," ").trim();
+      return source+" — "+title;
+    }).filter(Boolean);
+    node.textContent=headlines.join("   ·   ")+"   ·   EDITORIAL STATUS: UNVERIFIED UNTIL REVIEWED";
+    node.dataset.feedState="live";
+    node.setAttribute("aria-label","TRAMPILLERA MEDIA headlines. "+items.length+" articles received. Editorial verification pending.");
+  }catch(error){
+    node.textContent="TRAMPILLERA MEDIA · FEED CONNECTION UNAVAILABLE · "+String(error.message||"CONNECTION ERROR").toUpperCase()+" · NO SIMULATED NEWS";
+    node.dataset.feedState="offline";
+  }
+})();
+</script>
 </body>
 </html>
